@@ -1,0 +1,916 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Aadhira Foundations | Career Accelerator &amp; Talent Network</title>
+<meta content="web_standard" name="shell-type">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #FFFFFF;
+        color: #131F0D;
+        font-family: 'Inter', sans-serif;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+      h1, h2, h3, h4, h5, h6, .font-heading {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#FFFFFF",
+            "surface-subtle": "#F8FAF6",
+            "surface-card": "#F4F6F0",
+            "surface-leaf": "#F0F5EC",
+            "brand-dark": "#2A441B",
+            "brand-darker": "#1F3314",
+            "brand-forest": "#324913",
+            "brand-leaf": "#558B2F",
+            "brand-leaf-light": "#709E38",
+            "brand-teal": "#061A29",
+            "brand-teal-dark": "#031A31",
+            "border-neutral": "#E2E8DF",
+            "border-subtle": "#E5EAE2",
+            "on-surface": "#131F0D",
+            "on-surface-variant": "#43483E",
+            "muted-text": "#5F6959"
+          },
+          fontFamily: {
+            display: ["Plus Jakarta Sans", "sans-serif"],
+            body: ["Inter", "sans-serif"]
+          },
+          boxShadow: {
+            subtle: "0 2px 10px rgba(42, 68, 27, 0.04)",
+            card: "0 4px 20px -2px rgba(42, 68, 27, 0.06)",
+            hover: "0 12px 28px -4px rgba(42, 68, 27, 0.12)"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-brand-dark selection:text-white">
+<!-- TOP ANNOUNCEMENT BAR -->
+<div class="w-full bg-brand-forest text-white/95 text-xs py-2 px-4 border-b border-brand-leaf/20">
+<div class="max-w-7xl mx-auto flex items-center justify-center gap-2 font-medium tracking-wide">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-leaf-light"></span>
+<span class="">Empowering Next-Gen Talent • College Training &amp; Placement Solutions • Aadhira ATPS</span>
+<span class="hidden md:inline-block text-white/60 text-[11px] ml-3 pl-3 border-l border-white/20">Accredited Academic Partner</span>
+</div>
+</div>
+<!-- CLEAN STICKY NAVBAR -->
+<header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-border-subtle transition-all duration-200">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<!-- Official Brand Logo -->
+<a class="flex items-center gap-3 group focus:outline-none" href="#"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeysQ-bVSK_4wrWgMu7EUgPcRbxYQMZsX22k4Ler2N0ht3muaLDpkSWtJWDD_MJwo7tVIc6YkQFGDDf2L53aFmY4O2MAKyS8lVLpOFPQeBJn2MrNHa-dzUqjJx714zfGOzob5EVKyR-YtnwZgxufpkjp8rfy3A_SWxGpULsTnz7CqrJAOaodmIF1NKlcLmuNyB7PsUFsWUl2V6N-06FS1sQEQRhF_MSMNq_zf_7JHg6DWEGu6qSjFWBxHCYJEFqiPM2g" alt="Aadhira Foundations Logo" class="h-12 w-12 rounded-full object-contain shadow-sm"><div class="flex flex-col"><span class="font-display font-extrabold text-lg leading-tight tracking-wide text-brand-dark">AADHIRA</span><span class="text-[10px] font-bold tracking-widest text-brand-leaf uppercase">FOUNDATIONS</span></div></a>
+<!-- Navigation Links -->
+<nav class="hidden lg:flex items-center space-x-8 text-[14px] font-semibold text-on-surface-variant">
+<a class="text-brand-forest font-bold transition-colors" href="#">Home</a>
+<a class="hover:text-brand-forest transition-colors" href="#what-we-do">About Us</a>
+<a class="hover:text-brand-forest transition-colors" href="#training">Training Solutions</a>
+<a class="hover:text-brand-forest transition-colors" href="#placement">Placement Solutions</a>
+<a class="hover:text-brand-forest transition-colors" href="#trainer-network">Become a Trainer</a>
+<a class="hover:text-brand-forest transition-colors" href="#institutional">Contact Us</a>
+</nav>
+<!-- Action Buttons -->
+<div class="flex items-center gap-4">
+<a class="hidden sm:inline-flex items-center justify-center px-6 py-2.5 rounded-lg bg-brand-dark hover:bg-brand-darker text-white text-sm font-semibold tracking-wide transition-all shadow-sm hover:shadow-md" href="#apply-gateway">
+          Apply Now
+        </a>
+<button aria-label="Open navigation menu" class="lg:hidden p-2 rounded-md text-on-surface-variant hover:text-brand-dark focus:outline-none">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</button>
+</div>
+</div>
+</header>
+<main class="w-full">
+<!-- HERO SECTION -->
+<section class="relative bg-white pt-12 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
+<!-- Soft ambient organic radial glow -->
+<div class="absolute -top-32 left-1/4 w-[600px] h-[400px] bg-brand-leaf/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute top-20 right-10 w-[500px] h-[350px] bg-brand-forest/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-6 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+<!-- Left Content -->
+<div class="lg:col-span-6 flex flex-col items-start space-y-6">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-leaf border border-border-neutral">
+<span class="w-2 h-2 rounded-full bg-brand-leaf"></span>
+<span class="text-xs font-bold tracking-widest text-brand-forest uppercase">INDUSTRY &amp; ACADEMIC SYNERGY</span>
+</div>
+<h1 class="font-display text-4xl sm:text-5xl lg:text-[54px] lg:leading-[62px] font-extrabold text-on-surface tracking-tight">
+              Empowering Skills.<br>
+<span class="text-brand-forest">Building Careers.</span>
+</h1>
+<p class="text-base sm:text-lg text-muted-text max-w-xl leading-relaxed">
+              Industry-oriented training and placement solutions that connect learners, trainers and institutions through calibrated talent pipelines.
+            </p>
+<!-- Buttons -->
+<div class="flex flex-wrap items-center gap-4 pt-2">
+<a class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-brand-dark hover:bg-brand-darker text-white font-semibold text-sm tracking-wide shadow-sm hover:shadow-md transition-all group" href="#apply-gateway">
+<span class="">Apply Now</span>
+<span class="material-symbols-outlined ml-2 text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+<a class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg border border-border-neutral bg-white hover:bg-surface-subtle text-on-surface font-semibold text-sm tracking-wide transition-all" href="#what-we-do">
+                Explore Our Solutions
+              </a>
+</div>
+<!-- Value Pillars Row -->
+<div class="pt-6 grid grid-cols-3 gap-3 sm:gap-4 w-full border-t border-border-neutral/70">
+<div class="p-3 bg-surface-subtle rounded-lg border border-border-neutral/60 flex flex-col sm:flex-row items-center sm:items-start gap-2.5 text-center sm:text-left">
+<span class="material-symbols-outlined text-brand-forest text-2xl">apartment</span>
+<div>
+<div class="text-xs sm:text-sm font-bold text-on-surface">Institutions</div>
+<div class="text-[11px] text-muted-text">Partnered</div>
+</div>
+</div>
+<div class="p-3 bg-surface-subtle rounded-lg border border-border-neutral/60 flex flex-col sm:flex-row items-center sm:items-start gap-2.5 text-center sm:text-left">
+<span class="material-symbols-outlined text-brand-forest text-2xl">groups</span>
+<div>
+<div class="text-xs sm:text-sm font-bold text-on-surface">Expert Trainers</div>
+<div class="text-[11px] text-muted-text">Network</div>
+</div>
+</div>
+<div class="p-3 bg-surface-subtle rounded-lg border border-border-neutral/60 flex flex-col sm:flex-row items-center sm:items-start gap-2.5 text-center sm:text-left">
+<span class="material-symbols-outlined text-brand-forest text-2xl">trending_up</span>
+<div>
+<div class="text-xs sm:text-sm font-bold text-on-surface">Career</div>
+<div class="text-[11px] text-muted-text">Opportunities</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Hero Visual Composition -->
+<div class="lg:col-span-6 relative">
+<div class="relative mx-auto max-w-lg lg:max-w-none">
+<!-- Decorative backing frame -->
+<div class="absolute -inset-2 rounded-2xl bg-gradient-to-tr from-brand-forest/15 to-brand-leaf/10 -rotate-1"></div>
+<div class="relative rounded-xl overflow-hidden shadow-card border border-border-neutral bg-white">
+<img alt="A warm, professional Indian senior corporate trainer interacting with engaged collegiate students" class="w-full aspect-[4/3] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTGZDJTYka0y-Fgk-0UmPOHEVv6gzcxwaXE2BK73FjTPHfboAFJqUq52l3M-l8M1qq9k2mN6Fx3B6BGJbckigNzteVdfOXngzgF8pxxhlLOGGbfYHqmPxExPc15HnGqNyEvCqVOh0_q5VoUy0eXmkvKUFTeBSCeDaVoOFxv4WA82q3RvMV77bPGjrmJC7zcBVYWnW9758YWXZHH3Aze3m0jovCq01kX-ZMP05GEUMd6Z82-eHJCa2x">
+<!-- Floating credential card -->
+<div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-4 rounded-lg border border-border-neutral shadow-lg flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-full bg-surface-leaf border border-brand-leaf/30 flex items-center justify-center text-brand-forest flex-shrink-0">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div>
+<span class="text-[10px] font-extrabold uppercase tracking-widest text-brand-leaf block">Accredited Standard</span>
+<h3 class="text-xs sm:text-sm font-bold text-on-surface">Industry-Oriented Corporate &amp; Academic Alignment</h3>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- "WHAT WE DO" ECOSYSTEM GRID -->
+<section class="py-20 bg-surface-subtle border-y border-border-subtle" id="what-we-do">
+<div class="max-w-7xl mx-auto px-6">
+<!-- Section Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+<div class="max-w-2xl">
+<div class="inline-flex items-center gap-2 mb-2">
+<span class="h-0.5 w-6 bg-brand-forest"></span>
+<span class="text-xs font-bold tracking-widest text-brand-forest uppercase">OUR COMPREHENSIVE SUITE</span>
+</div>
+<h2 class="font-display text-3xl sm:text-4xl font-extrabold text-on-surface tracking-tight">What We Do</h2>
+<p class="text-sm sm:text-base text-muted-text mt-3 leading-relaxed">
+              An integrated ecosystem delivering skill excellence, institutional credibility, and career outcomes through high-impact specialized pathways.
+            </p>
+</div>
+<div class="hidden md:block">
+<span class="text-xs font-semibold text-brand-forest px-3 py-1.5 bg-white rounded-full border border-border-neutral">
+              Holistic Student &amp; Trainer Enablement
+            </span>
+</div>
+</div>
+<!-- 6 Service Cards (3-Col Grid) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="p-8 rounded-xl bg-white border border-border-neutral shadow-subtle hover:shadow-hover transition-all duration-300 flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-lg bg-surface-leaf border border-border-neutral flex items-center justify-center text-brand-forest mb-6 group-hover:bg-brand-dark group-hover:text-white transition-colors duration-200">
+<span class="material-symbols-outlined text-[24px]">terminal</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface mb-2.5 font-display">Training Solutions</h3>
+<p class="text-sm text-muted-text leading-relaxed">
+                Comprehensive technical, soft-skill, and campus-to-corporate modular training customized to match diverse collegiate and professional baselines.
+              </p>
+</div>
+<div class="mt-6 pt-4 border-t border-border-neutral flex items-center justify-between text-xs font-bold text-brand-forest">
+<span class="">Modular Delivery</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="p-8 rounded-xl bg-white border border-border-neutral shadow-subtle hover:shadow-hover transition-all duration-300 flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-lg bg-surface-leaf border border-border-neutral flex items-center justify-center text-brand-forest mb-6 group-hover:bg-brand-dark group-hover:text-white transition-colors duration-200">
+<span class="material-symbols-outlined text-[24px]">business_center</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface mb-2.5 font-display">Placement Solutions</h3>
+<p class="text-sm text-muted-text leading-relaxed">
+                End-to-end aptitude, technical coding, and mock interview readiness designed to elevate hiring conversion across competitive recruitment drives.
+              </p>
+</div>
+<div class="mt-6 pt-4 border-t border-border-neutral flex items-center justify-between text-xs font-bold text-brand-forest">
+<span class="">Drive Enablement</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="p-8 rounded-xl bg-white border border-border-neutral shadow-subtle hover:shadow-hover transition-all duration-300 flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-lg bg-surface-leaf border border-border-neutral flex items-center justify-center text-brand-forest mb-6 group-hover:bg-brand-dark group-hover:text-white transition-colors duration-200">
+<span class="material-symbols-outlined text-[24px]">psychology</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface mb-2.5 font-display">Skill Development</h3>
+<p class="text-sm text-muted-text leading-relaxed">
+                Practical skill-building and project sprints architected to match current IT, enterprise computing, and applied engineering demands.
+              </p>
+</div>
+<div class="mt-6 pt-4 border-t border-border-neutral flex items-center justify-between text-xs font-bold text-brand-forest">
+<span class="">Applied Competency</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="p-8 rounded-xl bg-white border border-border-neutral shadow-subtle hover:shadow-hover transition-all duration-300 flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-lg bg-surface-leaf border border-border-neutral flex items-center justify-center text-brand-forest mb-6 group-hover:bg-brand-dark group-hover:text-white transition-colors duration-200">
+<span class="material-symbols-outlined text-[24px]">sync_alt</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface mb-2.5 font-display">Industry-Oriented Training</h3>
+<p class="text-sm text-muted-text leading-relaxed">
+                Curriculum constantly synchronized with corporate workflows, live case repositories, and modern production architectures.
+              </p>
+</div>
+<div class="mt-6 pt-4 border-t border-border-neutral flex items-center justify-between text-xs font-bold text-brand-forest">
+<span class="">Production Standards</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="p-8 rounded-xl bg-white border border-border-neutral shadow-subtle hover:shadow-hover transition-all duration-300 flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-lg bg-surface-leaf border border-border-neutral flex items-center justify-center text-brand-forest mb-6 group-hover:bg-brand-dark group-hover:text-white transition-colors duration-200">
+<span class="material-symbols-outlined text-[24px]">workspace_premium</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface mb-2.5 font-display">Career Readiness</h3>
+<p class="text-sm text-muted-text leading-relaxed">
+                Holistic grooming covering high-impact communication, interpersonal negotiation, executive presence, and professional workplace ethics.
+              </p>
+</div>
+<div class="mt-6 pt-4 border-t border-border-neutral flex items-center justify-between text-xs font-bold text-brand-forest">
+<span class="">Executive Demeanor</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="p-8 rounded-xl bg-white border border-border-neutral shadow-subtle hover:shadow-hover transition-all duration-300 flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-lg bg-surface-leaf border border-border-neutral flex items-center justify-center text-brand-forest mb-6 group-hover:bg-brand-dark group-hover:text-white transition-colors duration-200">
+<span class="material-symbols-outlined text-[24px]">groups</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface mb-2.5 font-display">Trainer Network</h3>
+<p class="text-sm text-muted-text leading-relaxed">
+                A collaborative collective of certified domain specialists, industry mentors, and faculty leaders driving pedagogy transformation.
+              </p>
+</div>
+<div class="mt-6 pt-4 border-t border-border-neutral flex items-center justify-between text-xs font-bold text-brand-forest">
+<span class="">Subject Leaders</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: TRAINING SOLUTIONS SHOWCASE -->
+<section class="py-20 lg:py-28 bg-white" id="training">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+<!-- Left Column -->
+<div class="lg:col-span-5 space-y-6">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-leaf border border-border-neutral">
+<span class="text-xs font-bold tracking-widest text-brand-forest uppercase">CURRICULUM EXCELLENCE</span>
+</div>
+<h2 class="font-display text-3xl sm:text-4xl font-extrabold text-on-surface tracking-tight">
+              Comprehensive Training Solutions
+            </h2>
+<p class="text-sm sm:text-base text-muted-text leading-relaxed">
+              Our pedagogical architecture transforms foundational understanding into production-ready capability. We engineer modules that bridge academic syllabi with real-world enterprise specifications.
+            </p>
+<!-- Checklist -->
+<ul class="space-y-3.5 pt-2">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-brand-forest text-xl mt-0.5 flex-shrink-0">check_circle</span>
+<span class="text-sm text-on-surface"><strong>Technical Training:</strong> Full-stack, cloud computing, data structures, and algorithmic systems.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-brand-forest text-xl mt-0.5 flex-shrink-0">check_circle</span>
+<span class="text-sm text-on-surface"><strong>Skill Development:</strong> Continuous hands-on coding labs, debugging sprints, and code reviews.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-brand-forest text-xl mt-0.5 flex-shrink-0">check_circle</span>
+<span class="text-sm text-on-surface"><strong>Hands-on Workshops:</strong> Intensive micro-bootcamps covering emerging developer stacks.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-brand-forest text-xl mt-0.5 flex-shrink-0">check_circle</span>
+<span class="text-sm text-on-surface"><strong>Industry-Oriented Programs:</strong> Case-study driven modules authored with enterprise practitioners.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-brand-forest text-xl mt-0.5 flex-shrink-0">check_circle</span>
+<span class="text-sm text-on-surface"><strong>Career Preparation:</strong> Structural interview stamina, communication agility, and portfolio development.</span>
+</li>
+</ul>
+<div class="pt-4">
+<a class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-brand-dark hover:bg-brand-darker text-white font-semibold text-sm transition-all shadow-sm" href="#apply-gateway">
+<span class="">Explore Training</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Right Column: 4 Feature Grid -->
+<div class="lg:col-span-7">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+<div class="p-6 rounded-xl bg-surface-card border border-border-neutral">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-brand-forest text-3xl">code</span>
+<span class="text-[11px] font-bold tracking-wider text-brand-leaf uppercase">Pillar 01</span>
+</div>
+<h3 class="text-base font-bold text-on-surface mb-2 font-display">Technical Mastery</h3>
+<p class="text-xs sm:text-sm text-muted-text leading-relaxed">
+                  Core language fundamentals, object-oriented concepts, and algorithmic optimizations tested against enterprise standards.
+                </p>
+</div>
+<div class="p-6 rounded-xl bg-surface-card border border-border-neutral">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-brand-forest text-3xl">biotech</span>
+<span class="text-[11px] font-bold tracking-wider text-brand-leaf uppercase">Pillar 02</span>
+</div>
+<h3 class="text-base font-bold text-on-surface mb-2 font-display">Live Sandbox Labs</h3>
+<p class="text-xs sm:text-sm text-muted-text leading-relaxed">
+                  Interactive cloud-based development sandboxes mimicking enterprise Git flows, containerization, and test suites.
+                </p>
+</div>
+<div class="p-6 rounded-xl bg-surface-card border border-border-neutral">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-brand-forest text-3xl">record_voice_over</span>
+<span class="text-[11px] font-bold tracking-wider text-brand-leaf uppercase">Pillar 03</span>
+</div>
+<h3 class="text-base font-bold text-on-surface mb-2 font-display">Soft-Skills &amp; Leadership</h3>
+<p class="text-xs sm:text-sm text-muted-text leading-relaxed">
+                  Professional presence, articulate architectural walkthroughs, and agile team communication mechanics.
+                </p>
+</div>
+<div class="p-6 rounded-xl bg-surface-card border border-border-neutral">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-brand-forest text-3xl">assessment</span>
+<span class="text-[11px] font-bold tracking-wider text-brand-leaf uppercase">Pillar 04</span>
+</div>
+<h3 class="text-base font-bold text-on-surface mb-2 font-display">Real-Time Progress Tracking</h3>
+<p class="text-xs sm:text-sm text-muted-text leading-relaxed">
+                  Transparent rubric feedback for collegiate placement cells and faculty administrators on cohort skill velocities.
+                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 4: PLACEMENT SOLUTIONS (4-STAGE VISUALIZATION) -->
+<section class="py-20 lg:py-28 bg-surface-subtle border-y border-border-subtle" id="placement">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center max-w-3xl mx-auto mb-16">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-leaf border border-border-neutral mb-3">
+<span class="text-xs font-bold tracking-widest text-brand-forest uppercase">PREPARING TALENT FOR OPPORTUNITY</span>
+</div>
+<h2 class="font-display text-3xl sm:text-4xl font-extrabold text-on-surface tracking-tight">Placement Solutions That Convert</h2>
+<p class="text-sm sm:text-base text-muted-text mt-3 leading-relaxed">
+            From first-round aptitude filtration to final executive panels, we systematically de-risk every recruitment phase.
+          </p>
+</div>
+<!-- 4-Stage Process Visualization -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16 relative">
+<!-- Stage 1 -->
+<div class="p-6 rounded-xl bg-white border border-border-neutral shadow-subtle flex flex-col justify-between relative">
+<div>
+<div class="w-10 h-10 rounded-full bg-brand-forest text-white font-extrabold flex items-center justify-center mb-4 text-sm">
+                01
+              </div>
+<h3 class="text-base font-bold text-on-surface mb-2 font-display">Assess</h3>
+<p class="text-xs sm:text-sm text-muted-text leading-relaxed">
+                Aptitude benchmarking, quantitative analysis, logical reasoning drills, and diagnostic gap profiling.
+              </p>
+</div>
+<div class="mt-4 pt-3 border-t border-border-neutral text-[11px] font-bold text-brand-forest uppercase tracking-wider">
+              Diagnostic Filtration
+            </div>
+</div>
+<!-- Stage 2 -->
+<div class="p-6 rounded-xl bg-white border border-border-neutral shadow-subtle flex flex-col justify-between relative">
+<div>
+<div class="w-10 h-10 rounded-full bg-brand-forest text-white font-extrabold flex items-center justify-center mb-4 text-sm">
+                02
+              </div>
+<h3 class="text-base font-bold text-on-surface mb-2 font-display">Train</h3>
+<p class="text-xs sm:text-sm text-muted-text leading-relaxed">
+                Algorithmic problem-solving, database engineering, system design walkthroughs, and hands-on coding tests.
+              </p>
+</div>
+<div class="mt-4 pt-3 border-t border-border-neutral text-[11px] font-bold text-brand-forest uppercase tracking-wider">
+              Technical Depth
+            </div>
+</div>
+<!-- Stage 3 -->
+<div class="p-6 rounded-xl bg-white border border-border-neutral shadow-subtle flex flex-col justify-between relative">
+<div>
+<div class="w-10 h-10 rounded-full bg-brand-forest text-white font-extrabold flex items-center justify-center mb-4 text-sm">
+                03
+              </div>
+<h3 class="text-base font-bold text-on-surface mb-2 font-display">Prepare</h3>
+<p class="text-xs sm:text-sm text-muted-text leading-relaxed">
+                Realistic 1-on-1 mock interviews conducted by veteran corporate leaders providing direct feedback.
+              </p>
+</div>
+<div class="mt-4 pt-3 border-t border-border-neutral text-[11px] font-bold text-brand-forest uppercase tracking-wider">
+              Mock Panels
+            </div>
+</div>
+<!-- Stage 4 -->
+<div class="p-6 rounded-xl bg-white border border-border-neutral shadow-subtle flex flex-col justify-between relative">
+<div>
+<div class="w-10 h-10 rounded-full bg-brand-forest text-white font-extrabold flex items-center justify-center mb-4 text-sm">
+                04
+              </div>
+<h3 class="text-base font-bold text-on-surface mb-2 font-display">Connect</h3>
+<p class="text-xs sm:text-sm text-muted-text leading-relaxed">
+                Campus recruitment drives, hiring partner showcases, and Day-1 industry readiness validation.
+              </p>
+</div>
+<div class="mt-4 pt-3 border-t border-border-neutral text-[11px] font-bold text-brand-forest uppercase tracking-wider">
+              Hiring Drives
+            </div>
+</div>
+</div>
+<!-- Explanatory 5 Pillars Strip -->
+<div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+<div class="p-4 rounded-lg bg-white border border-border-neutral">
+<h4 class="text-xs font-bold uppercase text-brand-forest mb-1">Aptitude Prep</h4>
+<p class="text-xs text-muted-text">Diagnostic math, speed tricks &amp; logical reasoning modules.</p>
+</div>
+<div class="p-4 rounded-lg bg-white border border-border-neutral">
+<h4 class="text-xs font-bold uppercase text-brand-forest mb-1">Technical Skills</h4>
+<p class="text-xs text-muted-text">Full-stack, DSA, cloud and modern coding challenge rounds.</p>
+</div>
+<div class="p-4 rounded-lg bg-white border border-border-neutral">
+<h4 class="text-xs font-bold uppercase text-brand-forest mb-1">Interview Prep</h4>
+<p class="text-xs text-muted-text">Technical, behavioral &amp; stress panel simulations.</p>
+</div>
+<div class="p-4 rounded-lg bg-white border border-border-neutral">
+<h4 class="text-xs font-bold uppercase text-brand-forest mb-1">Career Guidance</h4>
+<p class="text-xs text-muted-text">Personal trajectory mapping with senior tech mentors.</p>
+</div>
+<div class="p-4 rounded-lg bg-white border border-border-neutral">
+<h4 class="text-xs font-bold uppercase text-brand-forest mb-1">Industry Readiness</h4>
+<p class="text-xs text-muted-text">Workplace etiquette, team collaboration &amp; Day-1 output.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 5: JOIN OUR TRAINER NETWORK -->
+<section class="py-20 lg:py-28 bg-white" id="trainer-network">
+<div class="max-w-7xl mx-auto px-6">
+<div class="rounded-2xl bg-surface-leaf border border-border-neutral p-8 md:p-12 lg:p-16 shadow-subtle">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+<!-- Left Info -->
+<div class="lg:col-span-7 space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-border-neutral text-brand-forest font-bold text-xs uppercase tracking-wider">
+<span class="material-symbols-outlined text-[16px]">groups</span>
+<span class="">Educator &amp; Mentor Collective</span>
+</div>
+<h2 class="font-display text-3xl sm:text-4xl lg:text-[42px] lg:leading-[48px] font-extrabold text-on-surface tracking-tight">
+                Share Your Expertise.<br>
+<span class="text-brand-forest">Empower the Next Generation.</span>
+</h2>
+<p class="text-sm sm:text-base text-muted-text leading-relaxed">
+                Are you an experienced software architect, data engineer, or collegiate pedagogy leader? Partner with Aadhira Foundations to lead structured technical drives, design high-caliber curriculum, and mentor future technology leaders across premier educational institutions.
+              </p>
+<!-- Highlights -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-white border border-border-neutral flex items-center justify-center text-brand-forest flex-shrink-0">
+<span class="material-symbols-outlined text-lg">verified_user</span>
+</div>
+<span class="text-xs sm:text-sm font-semibold text-on-surface">Institutional Prestige &amp; Reach</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-white border border-border-neutral flex items-center justify-center text-brand-forest flex-shrink-0">
+<span class="material-symbols-outlined text-lg">schedule</span>
+</div>
+<span class="text-xs sm:text-sm font-semibold text-on-surface">Flexible Engagement Models</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-white border border-border-neutral flex items-center justify-center text-brand-forest flex-shrink-0">
+<span class="material-symbols-outlined text-lg">hub</span>
+</div>
+<span class="text-xs sm:text-sm font-semibold text-on-surface">Peer Practitioner Community</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-white border border-border-neutral flex items-center justify-center text-brand-forest flex-shrink-0">
+<span class="material-symbols-outlined text-lg">payments</span>
+</div>
+<span class="text-xs sm:text-sm font-semibold text-on-surface">Accredited Corporate Honorariums</span>
+</div>
+</div>
+<div class="pt-4">
+<a class="inline-flex items-center justify-center px-8 py-3.5 rounded-lg bg-brand-dark hover:bg-brand-darker text-white font-semibold text-sm shadow-sm hover:shadow-md transition-all group" href="#apply-gateway">
+<span class="">Become a Trainer</span>
+<span class="material-symbols-outlined ml-2 text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Right Accreditation Card -->
+<div class="lg:col-span-5 flex justify-center">
+<div class="w-full max-w-sm rounded-xl bg-white border border-border-neutral p-6 shadow-card space-y-4">
+<div class="flex items-center justify-between pb-3 border-b border-border-neutral">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-leaf border border-border-neutral flex items-center justify-center text-brand-forest">
+<span class="material-symbols-outlined text-xl">badge</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-on-surface">Trainer Accreditation</h4>
+<p class="text-[11px] text-muted-text">Standardized Quality Gateway</p>
+</div>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-brand-leaf"></span>
+</div>
+<div class="space-y-2.5 text-xs text-on-surface-variant">
+<div class="p-3 rounded-lg bg-surface-subtle border border-border-neutral flex items-center justify-between">
+<span class="font-semibold text-on-surface">1. Profile Review</span>
+<span class="text-[11px] text-brand-forest font-bold">Domain Audit</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-subtle border border-border-neutral flex items-center justify-between">
+<span class="font-semibold text-on-surface">2. Demo Delivery</span>
+<span class="text-[11px] text-brand-forest font-bold">Pedagogy Evaluation</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-subtle border border-border-neutral flex items-center justify-between">
+<span class="font-semibold text-on-surface">3. Cohort Alignment</span>
+<span class="text-[11px] text-brand-forest font-bold">Direct Deployment</span>
+</div>
+</div>
+<div class="pt-2 text-center text-[11px] font-semibold text-muted-text uppercase tracking-wider">
+                  Opportunities across all emerging tech disciplines
+                </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 6: INSTITUTIONAL COLLABORATION -->
+<section class="py-20 lg:py-28 bg-surface-subtle border-y border-border-subtle" id="institutional">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-6 space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-leaf border border-border-neutral">
+<span class="text-xs font-bold tracking-widest text-brand-forest uppercase">COLLEGE &amp; ENTERPRISE SYNERGY</span>
+</div>
+<h2 class="font-display text-3xl sm:text-4xl font-extrabold text-on-surface tracking-tight">
+              Empowering Institutions Through Industry-Ready Training
+            </h2>
+<p class="text-sm sm:text-base text-muted-text leading-relaxed">
+              Tailored specifically for Colleges, Educational Institutions, and Corporate Organizations looking for structured campus training drives, technical bootcamps, and measurable hiring outcomes.
+            </p>
+<div class="space-y-3.5">
+<div class="p-4 rounded-xl bg-white border border-border-neutral flex items-start gap-4 shadow-subtle">
+<span class="material-symbols-outlined text-brand-forest text-2xl flex-shrink-0">apartment</span>
+<div>
+<h3 class="text-sm font-bold text-on-surface font-display">Colleges &amp; Universities</h3>
+<p class="text-xs text-muted-text mt-0.5">Boost departmental placement conversions with structured skill-gap curriculum and customized pre-placement modules.</p>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-white border border-border-neutral flex items-start gap-4 shadow-subtle">
+<span class="material-symbols-outlined text-brand-forest text-2xl flex-shrink-0">corporate_fare</span>
+<div>
+<h3 class="text-sm font-bold text-on-surface font-display">Enterprises &amp; Hiring Partners</h3>
+<p class="text-xs text-muted-text mt-0.5">Access pre-assessed, verified junior developer cohorts trained precisely on your technology stack and deployment standards.</p>
+</div>
+</div>
+</div>
+<div class="pt-2">
+<a class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-brand-forest hover:bg-brand-dark text-white font-semibold text-sm transition-all shadow-sm" href="#apply-gateway">
+<span class="">Partner With Us</span>
+<span class="material-symbols-outlined ml-2 text-base">handshake</span>
+</a>
+</div>
+</div>
+<!-- Right Card / Visual representation -->
+<div class="lg:col-span-6">
+<div class="p-8 rounded-2xl bg-white border border-border-neutral shadow-card space-y-6">
+<div class="flex items-center justify-between pb-4 border-b border-border-neutral">
+<div>
+<span class="text-xs font-bold uppercase tracking-wider text-brand-forest">Campus Enablement Architecture</span>
+<h3 class="text-base font-bold text-on-surface mt-0.5 font-display">Institutional Partnership Blueprint</h3>
+</div>
+<span class="px-2.5 py-1 rounded bg-surface-leaf text-brand-forest font-bold text-xs border border-border-neutral">ATPS Accredited</span>
+</div>
+<div class="space-y-4 text-xs sm:text-sm">
+<div class="flex items-start gap-3">
+<span class="w-6 h-6 rounded-full bg-surface-leaf text-brand-forest flex items-center justify-center font-bold text-xs flex-shrink-0">A</span>
+<div>
+<strong class="text-on-surface">Curriculum Synchronization:</strong>
+<span class="text-muted-text"> Adapting multi-year training blueprints to match semester timelines and exam schedules.</span>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="w-6 h-6 rounded-full bg-surface-leaf text-brand-forest flex items-center justify-center font-bold text-xs flex-shrink-0">B</span>
+<div>
+<strong class="text-on-surface">Mentor-Led Delivery:</strong>
+<span class="text-muted-text"> Deployment of certified corporate practitioners with real industry project archives.</span>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="w-6 h-6 rounded-full bg-surface-leaf text-brand-forest flex items-center justify-center font-bold text-xs flex-shrink-0">C</span>
+<div>
+<strong class="text-on-surface">Campus Placement Drives:</strong>
+<span class="text-muted-text"> Direct interview schedules with our national network of hiring partner firms.</span>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-border-neutral flex flex-col sm:flex-row items-center justify-between gap-3">
+<span class="text-xs text-muted-text">Have immediate institutional inquiries?</span>
+<a class="text-xs font-bold text-brand-forest hover:underline flex items-center gap-1" href="#footer">
+<span class="">Connect with Institutional Desk</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 7: APPLICATION GATEWAY / MULTI-SECTION FORM PREVIEW -->
+<section class="py-20 lg:py-28 bg-white" id="apply-gateway">
+<div class="max-w-5xl mx-auto px-6">
+<div class="text-center max-w-2xl mx-auto mb-14">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-leaf border border-border-neutral mb-3">
+<span class="text-xs font-bold tracking-widest text-brand-forest uppercase">APPLICATION PORTAL</span>
+</div>
+<h2 class="font-display text-3xl sm:text-4xl font-extrabold text-on-surface tracking-tight">Trainer &amp; Candidate Gateway</h2>
+<p class="text-sm sm:text-base text-muted-text mt-2 leading-relaxed">
+            Submit your profile for institutional training delivery, corporate faculty placement, or specialized student cohort onboarding.
+          </p>
+</div>
+<!-- Application Form Preview Container -->
+<div class="rounded-2xl bg-white border border-border-neutral shadow-card overflow-hidden">
+<!-- Steps Navigation Bar -->
+<div class="bg-surface-subtle px-6 py-4 border-b border-border-neutral overflow-x-auto">
+<div class="flex items-center justify-between min-w-[620px] text-xs font-semibold">
+<span class="text-brand-forest font-bold flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-brand-forest text-white flex items-center justify-center text-[10px]">1</span> Personal</span>
+<span class="text-muted-text flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-border-neutral text-on-surface flex items-center justify-center text-[10px]">2</span> Location</span>
+<span class="text-muted-text flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-border-neutral text-on-surface flex items-center justify-center text-[10px]">3</span> Professional</span>
+<span class="text-muted-text flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-border-neutral text-on-surface flex items-center justify-center text-[10px]">4</span> Training Domain</span>
+<span class="text-muted-text flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-border-neutral text-on-surface flex items-center justify-center text-[10px]">5</span> Uploads</span>
+<span class="text-muted-text flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-border-neutral text-on-surface flex items-center justify-center text-[10px]">6</span> Review</span>
+</div>
+</div>
+<!-- Multi-Section Form Body -->
+<div class="p-8 sm:p-10 space-y-10">
+<!-- 01 Personal Information -->
+<div class="space-y-4">
+<div class="flex items-center gap-2 pb-2 border-b border-border-neutral">
+<span class="text-xs font-bold text-brand-forest bg-surface-leaf px-2.5 py-0.5 rounded">SECTION 01</span>
+<h3 class="text-sm font-bold text-on-surface uppercase tracking-wider font-display">Personal Information</h3>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div>
+<label class="block text-xs font-semibold text-on-surface-variant mb-1.5">Full Name *</label>
+<input class="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-lg border border-border-neutral focus:border-brand-forest focus:ring-1 focus:ring-brand-forest outline-none transition-all" placeholder="e.g. Ramesh Krishnan" type="text">
+</div>
+<div>
+<label class="block text-xs font-semibold text-on-surface-variant mb-1.5">Primary Email *</label>
+<input class="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-lg border border-border-neutral focus:border-brand-forest focus:ring-1 focus:ring-brand-forest outline-none transition-all" placeholder="name@domain.com" type="email">
+</div>
+<div>
+<label class="block text-xs font-semibold text-on-surface-variant mb-1.5">Phone / WhatsApp *</label>
+<input class="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-lg border border-border-neutral focus:border-brand-forest focus:ring-1 focus:ring-brand-forest outline-none transition-all" placeholder="+91 98765 43210" type="tel">
+</div>
+</div>
+</div>
+<!-- 02 Location & Professional Details -->
+<div class="space-y-4">
+<div class="flex items-center gap-2 pb-2 border-b border-border-neutral">
+<span class="text-xs font-bold text-brand-forest bg-surface-leaf px-2.5 py-0.5 rounded">SECTION 02 &amp; 03</span>
+<h3 class="text-sm font-bold text-on-surface uppercase tracking-wider font-display">Location &amp; Professional Background</h3>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div>
+<label class="block text-xs font-semibold text-on-surface-variant mb-1.5">State &amp; City *</label>
+<input class="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-lg border border-border-neutral focus:border-brand-forest focus:ring-1 focus:ring-brand-forest outline-none transition-all" placeholder="e.g. Bengaluru, Karnataka" type="text">
+</div>
+<div>
+<label class="block text-xs font-semibold text-on-surface-variant mb-1.5">Current Role / Status *</label>
+<select class="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-lg border border-border-neutral focus:border-brand-forest focus:ring-1 focus:ring-brand-forest outline-none transition-all bg-white text-on-surface">
+<option>Corporate Technical Trainer</option>
+<option>Software Engineer / Architect</option>
+<option>College Faculty / Department Lead</option>
+<option>Graduating Student / Job Seeker</option>
+<option>Institutional Administrator</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-semibold text-on-surface-variant mb-1.5">Total Experience</label>
+<select class="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-lg border border-border-neutral focus:border-brand-forest focus:ring-1 focus:ring-brand-forest outline-none transition-all bg-white text-on-surface">
+<option>0 - 2 Years (Learner / Junior)</option>
+<option>3 - 5 Years (Practitioner)</option>
+<option>6 - 10 Years (Senior Trainer)</option>
+<option>10+ Years (Principal Specialist)</option>
+</select>
+</div>
+</div>
+</div>
+<!-- 04 Training Domain & Experience -->
+<div class="space-y-4">
+<div class="flex items-center gap-2 pb-2 border-b border-border-neutral">
+<span class="text-xs font-bold text-brand-forest bg-surface-leaf px-2.5 py-0.5 rounded">SECTION 04</span>
+<h3 class="text-sm font-bold text-on-surface uppercase tracking-wider font-display">Domain Competency</h3>
+</div>
+<div>
+<label class="block text-xs font-semibold text-on-surface-variant mb-2">Select Primary Subject Areas *</label>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs text-on-surface">
+<label class="flex items-center gap-2 p-2.5 rounded-lg border border-border-neutral hover:bg-surface-subtle cursor-pointer">
+<input checked="" class="rounded text-brand-forest focus:ring-brand-forest" type="checkbox">
+<span class="">Full Stack (MERN/Java)</span>
+</label>
+<label class="flex items-center gap-2 p-2.5 rounded-lg border border-border-neutral hover:bg-surface-subtle cursor-pointer">
+<input class="rounded text-brand-forest focus:ring-brand-forest" type="checkbox">
+<span class="">DSA &amp; Competitive Coding</span>
+</label>
+<label class="flex items-center gap-2 p-2.5 rounded-lg border border-border-neutral hover:bg-surface-subtle cursor-pointer">
+<input class="rounded text-brand-forest focus:ring-brand-forest" type="checkbox">
+<span class="">Cloud &amp; DevOps</span>
+</label>
+<label class="flex items-center gap-2 p-2.5 rounded-lg border border-border-neutral hover:bg-surface-subtle cursor-pointer">
+<input class="rounded text-brand-forest focus:ring-brand-forest" type="checkbox">
+<span class="">Data Science &amp; AI</span>
+</label>
+<label class="flex items-center gap-2 p-2.5 rounded-lg border border-border-neutral hover:bg-surface-subtle cursor-pointer">
+<input class="rounded text-brand-forest focus:ring-brand-forest" type="checkbox">
+<span class="">Aptitude &amp; Quantitative</span>
+</label>
+<label class="flex items-center gap-2 p-2.5 rounded-lg border border-border-neutral hover:bg-surface-subtle cursor-pointer">
+<input class="rounded text-brand-forest focus:ring-brand-forest" type="checkbox">
+<span class="">Soft Skills &amp; Interviews</span>
+</label>
+<label class="flex items-center gap-2 p-2.5 rounded-lg border border-border-neutral hover:bg-surface-subtle cursor-pointer">
+<input class="rounded text-brand-forest focus:ring-brand-forest" type="checkbox">
+<span class="">Embedded &amp; VLSI</span>
+</label>
+<label class="flex items-center gap-2 p-2.5 rounded-lg border border-border-neutral hover:bg-surface-subtle cursor-pointer">
+<input class="rounded text-brand-forest focus:ring-brand-forest" type="checkbox">
+<span class="">Cybersecurity</span>
+</label>
+</div>
+</div>
+</div>
+<!-- 05 & 06 Documents & Confirmation -->
+<div class="space-y-4">
+<div class="flex items-center gap-2 pb-2 border-b border-border-neutral">
+<span class="text-xs font-bold text-brand-forest bg-surface-leaf px-2.5 py-0.5 rounded">SECTION 05 &amp; 06</span>
+<h3 class="text-sm font-bold text-on-surface uppercase tracking-wider font-display">Document Upload &amp; Verification</h3>
+</div>
+<div class="p-6 rounded-xl border border-dashed border-border-neutral bg-surface-subtle text-center space-y-2">
+<span class="material-symbols-outlined text-brand-forest text-3xl">upload_file</span>
+<div class="text-xs sm:text-sm font-semibold text-on-surface">Upload Resume / Curriculum Vitae (PDF, DOCX)</div>
+<div class="text-[11px] text-muted-text">Maximum file size: 10 MB. Verified automatically by Aadhira ATPS onboarding cell.</div>
+</div>
+<div class="flex items-start gap-2.5 pt-2">
+<input checked="" class="mt-1 rounded text-brand-forest focus:ring-brand-forest" type="checkbox">
+<span class="text-xs text-muted-text leading-relaxed">
+                  I certify that all provided academic and professional information is accurate and agree to receive communications regarding accredited training schedules and recruitment drives.
+                </span>
+</div>
+</div>
+<!-- Submit CTA -->
+<div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border-neutral">
+<div class="flex items-center gap-2 text-xs text-muted-text">
+<span class="material-symbols-outlined text-brand-forest text-base">lock</span>
+<span class="">Encrypted &amp; confidential candidate transmission</span>
+</div>
+<button class="w-full sm:w-auto inline-flex items-center justify-center px-9 py-3.5 rounded-lg bg-brand-dark hover:bg-brand-darker text-white font-bold text-sm tracking-wide shadow-sm hover:shadow-md transition-all" type="button">
+<span class="">Submit Application</span>
+<span class="material-symbols-outlined ml-2 text-base">task_alt</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FINAL SOPHISTICATED CALL TO ACTION -->
+<section class="py-20 lg:py-24 bg-brand-forest text-white relative overflow-hidden">
+<!-- Ambient organic shapes -->
+<div class="absolute -top-32 -left-20 w-96 h-96 bg-brand-leaf/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-32 -right-20 w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="max-w-5xl mx-auto px-6 relative z-10 text-center space-y-6">
+<span class="inline-block px-3.5 py-1.5 rounded-full bg-white/10 text-white text-xs font-bold uppercase tracking-widest border border-white/15">
+          Join Aadhira Foundations
+        </span>
+<h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          Build Skills. Create Opportunities.
+        </h2>
+<p class="text-white/80 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          Take the next decisive step in your career journey or empower your collegiate institution with industry-grade acceleration programs.
+        </p>
+<div class="flex flex-wrap items-center justify-center gap-4 pt-4">
+<a class="inline-flex items-center justify-center px-8 py-3.5 rounded-lg bg-white text-brand-forest font-bold text-sm shadow-md hover:bg-surface-card transition-all" href="#apply-gateway">
+            Apply Now
+          </a>
+<a class="inline-flex items-center justify-center px-8 py-3.5 rounded-lg border border-white/30 text-white hover:bg-white/10 font-semibold text-sm transition-all" href="#footer">
+            Contact Us
+          </a>
+</div>
+</div>
+</section>
+</main>
+<!-- CORPORATE FOOTER (10% Dark Teal / Deep Forest Tone) -->
+<footer class="w-full bg-brand-teal-dark text-white/80 pt-16 pb-12 border-t border-brand-teal" id="footer">
+<div class="max-w-7xl mx-auto px-6">
+<!-- Top Columns Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-14">
+<!-- Brand Info (2 cols) -->
+<div class="lg:col-span-2 space-y-5">
+<!-- Logo with white text / clean light styling -->
+<div class="flex items-center gap-3"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVmQn_7wWb6Vd2_mGXR1HQTWJuAqdVmmNcn_YqRIbaXobaoAEB4t_KK9ak9g0QnBUijmVy6lTnI4BjC58dJw659dOw5qITXBFMDZVFf_xMWxWTmxeXBLcsUHdhiAmIA92ZvBYMMi4ZitTWmIcNEPmrR4ZCQeNHsQ4FwXWxJmNUWKBo9gcqZzFSCot_OFH3rX429Qv31cZonjpav3fcgFXI7W2ZbltPlD673-FVhVAvO_c8bwO8EsW1LNJq_i41LbHATA" alt="Aadhira Foundations Logo" class="h-12 w-12 rounded-full object-contain bg-white p-0.5 shadow-sm"><div class="flex flex-col"><span class="font-display font-extrabold text-lg leading-tight tracking-wide text-white">AADHIRA</span><span class="text-[10px] font-bold tracking-widest text-brand-leaf-light uppercase">FOUNDATIONS</span></div></div>
+<p class="text-xs sm:text-sm text-white/70 max-w-sm leading-relaxed">
+            Bridging institutional prestige with the agile velocity of modern industry. Aadhira Foundations prepares ambitious tech leaders, engineers, and educators through rigorous career acceleration and enterprise placement pipelines.
+          </p>
+<div class="flex items-center gap-2 text-xs text-brand-leaf-light font-semibold">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="">Accredited Corporate Talent &amp; Skill Development Platform</span>
+</div>
+</div>
+<!-- Quick Links -->
+<div class="space-y-3">
+<h3 class="text-xs font-bold uppercase tracking-wider text-white">Quick Links</h3>
+<ul class="space-y-2 text-xs text-white/70">
+<li class=""><a class="hover:text-white transition-colors" href="#">Home Overview</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#what-we-do">About Us</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#trainer-network">Become a Trainer</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#apply-gateway">Application Portal</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#institutional">Partner With Us</a></li>
+</ul>
+</div>
+<!-- Solutions -->
+<div class="space-y-3">
+<h3 class="text-xs font-bold uppercase tracking-wider text-white">Solutions</h3>
+<ul class="space-y-2 text-xs text-white/70">
+<li class=""><a class="hover:text-white transition-colors" href="#training">Campus Technical Training</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#placement">Aptitude &amp; Coding Sprints</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#placement">Mock Interview Panels</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#institutional">Corporate Placement Drives</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#training">Curriculum Synchronization</a></li>
+</ul>
+</div>
+<!-- Corporate Office -->
+<div class="space-y-3">
+<h3 class="text-xs font-bold uppercase tracking-wider text-white">Corporate Office</h3>
+<div class="space-y-2 text-xs text-white/70 leading-relaxed">
+<p class="">Aadhira Tower, Innovation Corridor<br>Technology Enclave, Cyber Gateway</p>
+<p class="text-white font-medium">contact@aadhirafoundations.org</p>
+<p class="text-white font-medium">+91 (800) 542-9382</p>
+<p class="text-[11px] text-brand-leaf-light font-semibold pt-1">Desk Hours: Mon - Sat (09:00 - 18:00 IST)</p>
+</div>
+</div>
+</div>
+<!-- Bottom Disclaimer & Copyright Strip -->
+<div class="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-white/50">
+<p class="max-w-3xl leading-relaxed text-center md:text-left">
+          Disclaimer: Aadhira Foundations (ATPS) is an educational and employment enablement organization. Institutional trademarks and program marks referenced belong to their respective proprietors. Outcomes vary based on candidate engagement and program qualification benchmarks.
+        </p>
+<p class="whitespace-nowrap font-medium text-white/70">
+          © 2025 Aadhira Foundations. All rights reserved.
+        </p>
+</div>
+</div>
+</footer>
+
+
+
+
+</body></html>
