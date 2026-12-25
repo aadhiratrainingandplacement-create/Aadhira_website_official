@@ -1,0 +1,12 @@
+.env
+.env.local
+backend/.env
+backend/.venv
+backend/aadhira.db
+backend/logs
+backend/uploads
+backend/__pycache__
+frontend/node_modules
+frontend/dist
+.neon
+.git

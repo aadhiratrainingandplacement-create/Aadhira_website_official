@@ -7,6 +7,7 @@ class ApplicationListItem(BaseModel):
     id: int
     reference_id: str
     profile_type: str
+    interest_category: Optional[str] = None
     interested_area: str
     name: str
     email: EmailStr
@@ -18,11 +19,8 @@ class ApplicationListItem(BaseModel):
     resume_filename: Optional[str] = None
     resume_size: Optional[int] = None
 
-    # Lifecycle status summary (Separate concepts)
-    interview_status: Optional[str] = "NOT_INVITED"
+    # Lifecycle status summary
     availability_status: Optional[str] = "PENDING"
-    work_status: Optional[str] = "NOT_ASSIGNED"
-    latest_score: Optional[int] = None
 
     created_at: datetime
     updated_at: datetime
@@ -34,6 +32,7 @@ class ApplicationDetail(BaseModel):
     id: int
     reference_id: str
     profile_type: str
+    interest_category: Optional[str] = None
     interested_area: str
     name: str
     email: EmailStr
@@ -74,10 +73,7 @@ class ApplicationDetail(BaseModel):
     admin_notes: Optional[str] = None
 
     # Lifecycle status summaries
-    interview_status: Optional[str] = "NOT_INVITED"
     availability_status: Optional[str] = "PENDING"
-    work_status: Optional[str] = "NOT_ASSIGNED"
-    latest_score: Optional[int] = None
 
     created_at: datetime
     updated_at: datetime

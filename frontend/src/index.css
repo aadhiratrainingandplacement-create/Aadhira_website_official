@@ -16,3 +16,59 @@
     font-family: 'Plus Jakarta Sans', sans-serif;
   }
 }
+
+/* ==========================================================================
+   Partners & Recognitions Marquee Animations
+   ========================================================================== */
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 42s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 52s linear infinite;
+}
+
+.marquee-container:hover .animate-marquee-left,
+.marquee-container:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none !important;
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important;
+    width: 100% !important;
+    gap: 1rem !important;
+  }
+  .marquee-duplicate {
+    display: none !important;
+  }
+  .marquee-container {
+    overflow-x: visible !important;
+  }
+}
+

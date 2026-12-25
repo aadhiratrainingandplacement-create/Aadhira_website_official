@@ -65,10 +65,11 @@ export const ApplicationFilters: React.FC<ApplicationFiltersProps> = ({
             className="px-3.5 py-2 text-xs sm:text-sm rounded-lg border border-border-neutral bg-surface-subtle text-on-surface font-medium focus:outline-none focus:border-brand-forest focus:ring-1 focus:ring-brand-forest transition-all"
           >
             <option value="all">All Profiles</option>
-            <option value="student">Students &amp; Graduates</option>
-            <option value="trainer">Trainers &amp; Faculty</option>
-            <option value="institution">Colleges &amp; Institutions</option>
+            <option value="trainer">Trainers</option>
+            <option value="faculty">Faculty</option>
             <option value="professional">Working Professionals</option>
+            <option value="freelancer">Freelancers</option>
+            <option value="available_for_job">Available for Job</option>
           </select>
 
           {hasActiveFilters && (

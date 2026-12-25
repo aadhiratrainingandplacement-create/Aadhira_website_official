@@ -8,27 +8,7 @@ from app.database import Base, get_db
 from app.main import app
 from app.models.admin import Admin
 from app.services.auth_service import hash_password, create_access_token
-import os
-os.environ["AI_PROVIDER"] = "mock"
-os.environ["EVALUATOR_PROVIDER"] = "mock"
-os.environ["STT_PROVIDER"] = "mock"
-
 from app.config import settings
-settings.ai_provider = "mock"
-settings.evaluator_provider = "mock"
-settings.stt_provider = "mock"
-
-from app.ai.interviewer import ai_interviewer_service
-from app.ai.providers.mock import MockProvider
-ai_interviewer_service.provider = MockProvider()
-
-from app.evaluation.evaluator import ai_evaluator_service
-from app.evaluation.providers.mock import MockEvaluator
-ai_evaluator_service.provider = MockEvaluator()
-
-from app.stt.service import stt_service
-from app.stt.providers.mock import MockSTTProvider
-stt_service.provider = MockSTTProvider()
 
 # Use in-memory SQLite database for isolated test execution
 SQLALCHEMY_DATABASE_URL = "sqlite:///:memory:"

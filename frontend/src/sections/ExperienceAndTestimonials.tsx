@@ -1,11 +1,19 @@
 import React from 'react';
 import { Quote, Landmark, Users } from 'lucide-react';
+import { m } from 'framer-motion';
 import { COMPANY_STATS, CLIENT_TESTIMONIALS } from '../data/company';
 import { SectionHeader } from '../components/SectionHeader';
+import { AnimatedCounter } from '../components/AnimatedCounter';
 
 export const ExperienceAndTestimonials: React.FC = () => {
   return (
-    <section className="py-20 bg-surface-subtle border-t border-border-subtle">
+    <m.section
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
+      className="py-20 bg-surface-subtle border-t border-border-subtle"
+    >
       <div className="max-w-7xl mx-auto px-6">
         {/* Section 12: Experience Statistics */}
         <div className="mb-16">
@@ -17,12 +25,15 @@ export const ExperienceAndTestimonials: React.FC = () => {
           />
 
           <div className="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div className="p-6 sm:p-8 rounded-2xl bg-white border border-border-neutral shadow-subtle text-center space-y-2">
+            <m.div
+              whileHover={{ y: -4, transition: { duration: 0.2 } }}
+              className="p-6 sm:p-8 rounded-2xl bg-white border border-border-neutral shadow-subtle hover:shadow-card transition-shadow text-center space-y-2"
+            >
               <div className="w-12 h-12 rounded-full bg-surface-leaf border border-border-neutral flex items-center justify-center text-brand-forest mx-auto mb-3">
                 <Landmark className="w-6 h-6" />
               </div>
               <div className="font-display text-4xl font-extrabold text-brand-forest">
-                {COMPANY_STATS.colleges}
+                <AnimatedCounter value={COMPANY_STATS.colleges} />
               </div>
               <div className="text-sm font-bold text-on-surface">
                 {COMPANY_STATS.collegesLabel}
@@ -30,14 +41,17 @@ export const ExperienceAndTestimonials: React.FC = () => {
               <p className="text-[11px] text-muted-text">
                 Institutions reached across collegiate training drives
               </p>
-            </div>
+            </m.div>
 
-            <div className="p-6 sm:p-8 rounded-2xl bg-white border border-border-neutral shadow-subtle text-center space-y-2">
+            <m.div
+              whileHover={{ y: -4, transition: { duration: 0.2 } }}
+              className="p-6 sm:p-8 rounded-2xl bg-white border border-border-neutral shadow-subtle hover:shadow-card transition-shadow text-center space-y-2"
+            >
               <div className="w-12 h-12 rounded-full bg-surface-leaf border border-border-neutral flex items-center justify-center text-brand-forest mx-auto mb-3">
                 <Users className="w-6 h-6" />
               </div>
               <div className="font-display text-4xl font-extrabold text-brand-forest">
-                {COMPANY_STATS.candidates}
+                <AnimatedCounter value={COMPANY_STATS.candidates} />
               </div>
               <div className="text-sm font-bold text-on-surface">
                 {COMPANY_STATS.candidatesLabel}
@@ -45,7 +59,7 @@ export const ExperienceAndTestimonials: React.FC = () => {
               <p className="text-[11px] text-muted-text">
                 Students prepared for recruitment opportunities
               </p>
-            </div>
+            </m.div>
           </div>
 
           <div className="mt-4 text-center">
@@ -92,6 +106,6 @@ export const ExperienceAndTestimonials: React.FC = () => {
           ))}
         </div>
       </div>
-    </section>
+    </m.section>
   );
 };

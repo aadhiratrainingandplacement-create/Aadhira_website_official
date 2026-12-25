@@ -1,11 +1,16 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Landmark, Handshake, CheckCircle2, ArrowRight } from 'lucide-react';
+import { m } from 'framer-motion';
 import { INSTITUTIONAL_SERVICES } from '../data/company';
 
 export const InstitutionalPartnership: React.FC = () => {
   return (
-    <section
+    <m.section
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
       className="py-20 lg:py-28 bg-surface-subtle border-y border-border-subtle"
       id="institutional"
     >
@@ -31,7 +36,10 @@ export const InstitutionalPartnership: React.FC = () => {
             </p>
 
             <div className="space-y-3">
-              <div className="p-4 rounded-xl bg-white border border-border-neutral flex items-start gap-4 shadow-subtle">
+              <m.div
+                whileHover={{ y: -3, transition: { duration: 0.2 } }}
+                className="p-4 rounded-xl bg-white border border-border-neutral flex items-start gap-4 shadow-subtle hover:border-brand-leaf/40 transition-colors"
+              >
                 <CheckCircle2 className="w-5 h-5 text-brand-leaf flex-shrink-0 mt-0.5" />
                 <div>
                   <h3 className="text-sm font-bold text-on-surface font-display">
@@ -42,9 +50,12 @@ export const InstitutionalPartnership: React.FC = () => {
                     complement your academic calendar.
                   </p>
                 </div>
-              </div>
+              </m.div>
 
-              <div className="p-4 rounded-xl bg-white border border-border-neutral flex items-start gap-4 shadow-subtle">
+              <m.div
+                whileHover={{ y: -3, transition: { duration: 0.2 } }}
+                className="p-4 rounded-xl bg-white border border-border-neutral flex items-start gap-4 shadow-subtle hover:border-brand-leaf/40 transition-colors"
+              >
                 <CheckCircle2 className="w-5 h-5 text-brand-leaf flex-shrink-0 mt-0.5" />
                 <div>
                   <h3 className="text-sm font-bold text-on-surface font-display">
@@ -55,7 +66,7 @@ export const InstitutionalPartnership: React.FC = () => {
                     debugging, and student doubts directly.
                   </p>
                 </div>
-              </div>
+              </m.div>
             </div>
 
             <div className="pt-2 flex flex-wrap items-center gap-4">
@@ -88,9 +99,10 @@ export const InstitutionalPartnership: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
                 {INSTITUTIONAL_SERVICES.map((srv) => (
-                  <div
+                  <m.div
                     key={srv.title}
-                    className="p-3.5 rounded-lg bg-surface-subtle border border-border-neutral/70"
+                    whileHover={{ y: -2, transition: { duration: 0.2 } }}
+                    className="p-3.5 rounded-lg bg-surface-subtle border border-border-neutral/70 hover:bg-white hover:border-brand-leaf/40 transition-colors"
                   >
                     <strong className="text-on-surface block mb-1 text-xs">
                       {srv.title}
@@ -98,7 +110,7 @@ export const InstitutionalPartnership: React.FC = () => {
                     <span className="text-muted-text text-[11px] leading-relaxed">
                       {srv.description}
                     </span>
-                  </div>
+                  </m.div>
                 ))}
               </div>
 
@@ -118,6 +130,6 @@ export const InstitutionalPartnership: React.FC = () => {
           </div>
         </div>
       </div>
-    </section>
+    </m.section>
   );
 };

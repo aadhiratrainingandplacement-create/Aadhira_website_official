@@ -12,24 +12,11 @@ class DashboardStatsResponse(BaseModel):
     rejected_applications: int
     accepted_applications: int
 
-    # Interview metrics
-    interview_invited: int
-    interview_attended: int
-    interview_evaluated: int
-
-    # Availability confirmation metrics
+    # Recruitment & Availability metrics
+    total_invitations: int
     available_count: int
     not_available_count: int
     no_response_count: int
-
-    # Candidate ranking & selection
-    ranked_count: int
-    selected_count: int
-
-    # Work / Trainer tracking
-    working_count: int
-    completed_count: int
-    rejected_work_count: int
 
     # Demographic profile counts & recent activity feed
     profile_counts: Dict[str, int]

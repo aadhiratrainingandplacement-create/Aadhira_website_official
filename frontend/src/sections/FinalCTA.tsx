@@ -1,10 +1,17 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Mail } from 'lucide-react';
+import { m } from 'framer-motion';
 
 export const FinalCTA: React.FC = () => {
   return (
-    <section className="py-20 lg:py-24 bg-brand-forest text-white relative overflow-hidden">
+    <m.section
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
+      className="py-20 lg:py-24 bg-brand-forest text-white relative overflow-hidden"
+    >
       {/* Ambient organic shapes */}
       <div className="absolute -top-32 -left-20 w-96 h-96 bg-brand-leaf/10 rounded-full blur-3xl pointer-events-none"></div>
       <div className="absolute -bottom-32 -right-20 w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
@@ -41,6 +48,6 @@ export const FinalCTA: React.FC = () => {
           </Link>
         </div>
       </div>
-    </section>
+    </m.section>
   );
 };

@@ -15,7 +15,7 @@ export const Application: React.FC = () => {
           <SectionHeader
             badge="REGISTRATION GATEWAY"
             title="Aadhira Training &amp; Placement Application"
-            description="Whether you are a student looking for training &amp; placement assistance, a trainer seeking teaching opportunities, or a college representative planning a campus drive, complete the form below to connect with us."
+            description="Whether you are a trainer seeking teaching opportunities, faculty member, working professional, freelancer, or job seeker looking for placements, complete the form below to connect with us."
           />
         </div>
       </section>

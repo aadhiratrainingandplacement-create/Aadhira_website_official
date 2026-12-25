@@ -10,7 +10,8 @@ class Application(Base):
     id = Column(Integer, primary_key=True, index=True)
     reference_id = Column(String(64), unique=True, index=True, nullable=False)
     profile_type = Column(String(64), nullable=False, index=True)
-    interested_area = Column(String(128), nullable=False, index=True)
+    interest_category = Column(String(100), nullable=True, index=True)
+    interested_area = Column(Text, nullable=False, index=True)
 
     # Applicant identity
     name = Column(String(255), nullable=False, index=True)
@@ -65,8 +66,6 @@ class Application(Base):
 
     # Normalized Phase Relationships
     invitations = relationship("CandidateInvitation", back_populates="application", cascade="all, delete-orphan")
-    interviews = relationship("Interview", back_populates="application", cascade="all, delete-orphan")
-    allocations = relationship("ProjectAllocation", back_populates="application", cascade="all, delete-orphan")
 
     def __repr__(self):
         return f"<Application {self.reference_id} - {self.name}>"

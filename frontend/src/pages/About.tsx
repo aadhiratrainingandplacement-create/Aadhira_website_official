@@ -1,15 +1,29 @@
 import React, { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Target, Compass, CheckCircle2, Award, Users, BookOpen } from 'lucide-react';
 import { SectionHeader } from '../components/SectionHeader';
 import { Card } from '../components/Card';
 import { COMPANY_PROFILE } from '../data/company';
 import { ExperienceAndTestimonials } from '../sections/ExperienceAndTestimonials';
+import { CollaborationsAndTrainingGallery } from '../sections/CollaborationsAndTrainingGallery';
+import { TrainingSolutions } from '../sections/TrainingSolutions';
+import { PlacementSolutions } from '../sections/PlacementSolutions';
+import { SoftSkillsAndCareer } from '../sections/SoftSkillsAndCareer';
 import { FinalCTA } from '../sections/FinalCTA';
+import { scrollToSection } from '../utils/scroll';
 
 export const About: React.FC = () => {
+  const location = useLocation();
+
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+    if (location.hash) {
+      setTimeout(() => {
+        scrollToSection(location.hash);
+      }, 100);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [location.hash]);
 
   return (
     <div className="w-full">
@@ -102,6 +116,18 @@ export const About: React.FC = () => {
 
       {/* Experience & Real Testimonial */}
       <ExperienceAndTestimonials />
+
+      {/* Collaborations with Colleges & Conducted Training Gallery */}
+      <CollaborationsAndTrainingGallery />
+
+      {/* 1. Industry-Relevant Course Catalogue */}
+      <TrainingSolutions />
+
+      {/* 2. Structured Placement Assistance */}
+      <PlacementSolutions />
+
+      {/* 3. Communication & Soft Skills */}
+      <SoftSkillsAndCareer />
 
       <FinalCTA />
     </div>

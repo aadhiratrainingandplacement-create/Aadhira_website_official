@@ -1,5 +1,6 @@
 import logging
 from logging.handlers import RotatingFileHandler
+import os
 from pathlib import Path
 import sys
 from contextlib import asynccontextmanager
@@ -7,28 +8,31 @@ from contextlib import asynccontextmanager
 # ---------------------------------------------------------
 # Application Logging Configuration (Console + Rotating File Log)
 # Configured before application imports to capture early startup logs.
+# Skip file logging on Vercel's read-only serverless filesystem.
 # ---------------------------------------------------------
-LOG_DIR = Path(__file__).resolve().parent.parent / "logs"
-LOG_DIR.mkdir(parents=True, exist_ok=True)
-LOG_FILE_PATH = LOG_DIR / "app.log"
-
 LOG_FORMAT = "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
 log_formatter = logging.Formatter(LOG_FORMAT)
 
 root_logger = logging.getLogger()
 root_logger.setLevel(logging.INFO)
 
-# File handler: rotating at 5MB, keeping 3 backups
-file_handler = RotatingFileHandler(
-    LOG_FILE_PATH,
-    maxBytes=5_000_000,
-    backupCount=3,
-    encoding="utf-8",
-)
-file_handler.setLevel(logging.INFO)
-file_handler.setFormatter(log_formatter)
-if not any(isinstance(h, RotatingFileHandler) for h in root_logger.handlers):
-    root_logger.addHandler(file_handler)
+if not os.getenv("VERCEL"):
+    try:
+        LOG_DIR = Path(__file__).resolve().parent.parent / "logs"
+        LOG_DIR.mkdir(parents=True, exist_ok=True)
+        LOG_FILE_PATH = LOG_DIR / "app.log"
+        file_handler = RotatingFileHandler(
+            LOG_FILE_PATH,
+            maxBytes=5_000_000,
+            backupCount=3,
+            encoding="utf-8",
+        )
+        file_handler.setLevel(logging.INFO)
+        file_handler.setFormatter(log_formatter)
+        if not any(isinstance(h, RotatingFileHandler) for h in root_logger.handlers):
+            root_logger.addHandler(file_handler)
+    except OSError:
+        pass
 
 # Console handler: preserve existing console/terminal output
 if not any(isinstance(h, logging.StreamHandler) and not isinstance(h, RotatingFileHandler) for h in root_logger.handlers):
@@ -41,17 +45,21 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
-from app.database import engine, Base
-from app.ai.llamacpp_process_manager import start_llamacpp_server, stop_llamacpp_server
+from app.database import engine, Base, SessionLocal
 from app.routers import (
     auth_router,
     applications_router,
     dashboard_router,
     projects_router,
     invitations_router,
-    interviews_router,
-    rankings_router,
-    allocations_router,
+    requirement_posts_router,
+    gallery_router,
+)
+from app.routers.gallery import (
+    ensure_gallery_section_column,
+    seed_default_gallery_images,
+    seed_default_mou_images,
+    seed_default_about_images,
 )
 
 logger = logging.getLogger("aadhira.startup")
@@ -61,25 +69,24 @@ logger = logging.getLogger("aadhira.startup")
 async def lifespan(app: FastAPI):
     # Ensure database schema is ready
     Base.metadata.create_all(bind=engine)
+    ensure_gallery_section_column(engine)
 
-    # Startup Provider Configuration Checks & Loud Warnings
-    if settings.ai_provider == "mock":
-        logger.warning(
-            "⚠️  Running with MOCK AI provider — interview questions are NOT real AI-generated. "
-            "Set AI_PROVIDER (e.g. 'gemini', 'lmstudio', 'llamacpp') and relevant credentials in .env to enable live interviews."
-        )
-
-    if settings.stt_provider == "mock":
-        logger.warning(
-            "⚠️  Running with MOCK STT provider — candidate voice recordings are NOT transcribed with real speech-to-text. "
-            "Set STT_PROVIDER='whisper' in .env to enable local Whisper transcription."
-        )
-
-    if settings.evaluator_provider == "mock":
-        logger.warning(
-            "⚠️  Running with MOCK evaluator provider — interview evaluations and rubric scores are NOT evaluated by AI. "
-            "Set EVALUATOR_PROVIDER (e.g. 'gemini', 'lmstudio', 'llamacpp') in .env to enable live evaluation."
-        )
+    # Seed default gallery images once when each section is empty
+    db = SessionLocal()
+    try:
+        seeded_hero = seed_default_gallery_images(db, prepend_missing=False)
+        if seeded_hero:
+            logger.info("Seeded %d default hero gallery images.", seeded_hero)
+        seeded_mou = seed_default_mou_images(db)
+        if seeded_mou:
+            logger.info("Seeded %d default MoU Sign Ups gallery images.", seeded_mou)
+        seeded_about = seed_default_about_images(db)
+        if seeded_about:
+            logger.info("Seeded %d default Collaborations & Training gallery images.", seeded_about)
+    except Exception as exc:
+        logger.warning("Could not seed default gallery images: %s", exc)
+    finally:
+        db.close()
 
     if not settings.smtp_host or not settings.smtp_host.strip():
         logger.warning(
@@ -87,19 +94,7 @@ async def lifespan(app: FastAPI):
             "Set SMTP_HOST, SMTP_PORT, SMTP_USER, and SMTP_PASSWORD in .env to send real emails."
         )
 
-    # Auto-start llama.cpp fallback server subprocess if configured & enabled
-    auto_start_result = await start_llamacpp_server()
-    if auto_start_result is True:
-        logger.info("llama.cpp auto-start status: ENABLED and running successfully.")
-    elif auto_start_result is False:
-        logger.info("llama.cpp auto-start status: ENABLED but failed to start or become ready.")
-    else:
-        logger.info("llama.cpp auto-start status: DISABLED.")
-
     yield
-
-    # Shutdown: Cleanly terminate llama.cpp subprocess
-    await stop_llamacpp_server()
 
 
 app = FastAPI(
@@ -113,6 +108,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins_list or ["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origin_regex=r"^https://[a-z0-9-]+\.trycloudflare\.com$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -124,9 +120,8 @@ app.include_router(applications_router)
 app.include_router(dashboard_router)
 app.include_router(projects_router)
 app.include_router(invitations_router)
-app.include_router(interviews_router)
-app.include_router(rankings_router)
-app.include_router(allocations_router)
+app.include_router(requirement_posts_router)
+app.include_router(gallery_router)
 
 
 

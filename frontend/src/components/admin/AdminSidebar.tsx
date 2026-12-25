@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { LayoutDashboard, FileText, Send, Sparkles, Trophy, Briefcase, ExternalLink, LogOut, ShieldCheck } from 'lucide-react';
+import { LayoutDashboard, FileText, UserCheck, Megaphone, ExternalLink, LogOut, ShieldCheck, Images } from 'lucide-react';
 import logoImg from '../../assets/logo.png';
 import { useAuth } from '../../context/AuthContext';
 
@@ -23,24 +23,14 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ onCloseMobile }) => 
       icon: FileText,
     },
     {
-      to: '/admin/invitations',
-      label: 'Invitations & Availability',
-      icon: Send,
+      to: '/admin/recruited',
+      label: 'Recruited Candidates',
+      icon: UserCheck,
     },
     {
-      to: '/admin/interviews',
-      label: 'Interview Sessions',
-      icon: Sparkles,
-    },
-    {
-      to: '/admin/rankings',
-      label: 'Candidate Rankings',
-      icon: Trophy,
-    },
-    {
-      to: '/admin/work-management',
-      label: 'Work & Attendance',
-      icon: Briefcase,
+      to: '/admin/requirement-posts',
+      label: 'Req Post',
+      icon: Megaphone,
     },
   ];
 
@@ -96,7 +86,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ onCloseMobile }) => 
             );
           })}
 
-          <div className="pt-4 mt-4 border-t border-brand-teal/70">
+          <div className="pt-4 mt-4 border-t border-brand-teal/70 space-y-1">
             <div className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-white/50">
               Navigation
             </div>
@@ -111,6 +101,20 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ onCloseMobile }) => 
                 <span>Public Website</span>
               </span>
             </Link>
+            <NavLink
+              to="/admin/display-gallery"
+              onClick={onCloseMobile}
+              className={({ isActive }) =>
+                `flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-sm transition-all ${
+                  isActive
+                    ? 'bg-brand-dark text-white font-semibold shadow-sm border-l-4 border-brand-leaf'
+                    : 'text-white/70 hover:text-white hover:bg-white/5 font-medium'
+                }`
+              }
+            >
+              <Images className="w-4 h-4 flex-shrink-0" />
+              <span>Display Gallery</span>
+            </NavLink>
           </div>
         </nav>
       </div>

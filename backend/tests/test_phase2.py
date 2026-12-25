@@ -168,7 +168,6 @@ def test_public_availability_yes_flow(client, admin_auth_headers, db_session):
         application_id=app.id,
         project_id=proj.id,
         availability_token="valid_yes_secure_token_12345",
-        interview_token="valid_interview_token_12345",
         availability_status="PENDING",
         invitation_status="SENT",
         token_expires_at=datetime.now(timezone.utc) + timedelta(days=7),
@@ -237,7 +236,6 @@ def test_public_availability_no_flow(client, db_session):
         application_id=app.id,
         project_id=proj.id,
         availability_token="valid_no_secure_token_67890",
-        interview_token="valid_no_interview_token_67890",
         availability_status="PENDING",
         invitation_status="SENT",
         token_expires_at=datetime.now(timezone.utc) + timedelta(days=7),
@@ -292,7 +290,6 @@ def test_invalid_and_expired_token_handling(client, db_session):
         application_id=app.id,
         project_id=proj.id,
         availability_token="expired_token_test_12345",
-        interview_token="expired_inter_token_12345",
         availability_status="PENDING",
         invitation_status="SENT",
         token_expires_at=datetime.now(timezone.utc) - timedelta(days=2),  # Expired 2 days ago
@@ -319,21 +316,25 @@ def test_email_template_formatting():
         candidate_name="Priya Natarajan",
         project_name="Full Stack Web Bootcamp",
         institution="Thiagarajar College of Engineering",
+        role="Trainer",
+        category="Technology",
         domain="React & Node.js",
         work_date="2026-11-10",
+        to_date="2026-11-12",
+        duration_days=3,
         work_time="09:30 AM - 04:30 PM",
         mode="OFFLINE",
         location="Madurai, Tamil Nadu",
+        venue="ECE Seminar Hall",
+        admin_notes="Bring laptop",
         requirements="Practical laboratory supervision for 60 students",
         yes_url="http://localhost:5173/availability/respond?t=test_token&a=YES",
         no_url="http://localhost:5173/availability/respond?t=test_token&a=NO",
-        interview_url="http://localhost:5173/interview/test_interview_token",
     )
     assert "Priya Natarajan" in text_body
     assert "Thiagarajar College of Engineering" in text_body
     assert "2026-11-10" in text_body
     assert "http://localhost:5173/availability/respond?t=test_token&a=YES" in text_body
-    assert "AI Interview:" in text_body
 
 
 def test_invitation_preview_authentication_and_aliases(client, admin_auth_headers, db_session):

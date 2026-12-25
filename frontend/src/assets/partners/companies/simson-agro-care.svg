@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" fill="none">
+  <rect x="6" y="10" width="44" height="44" rx="22" fill="#14532D"/>
+  <path d="M28 43c0-10-4-19-12-23 9 0 16 6 18 14 2-6 6-10 11-11-4 7-7 13-9 20h-8z" fill="#84CC16"/>
+  <text x="60" y="32" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#14532D">SIMSON</text>
+  <text x="60" y="49" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.2" fill="#4D7C0F">AGRO CARE</text>
+</svg>

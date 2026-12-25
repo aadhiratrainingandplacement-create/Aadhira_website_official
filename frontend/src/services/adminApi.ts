@@ -10,6 +10,7 @@ export interface ApplicationListItem {
   id: number;
   reference_id: string;
   profile_type: string;
+  interest_category?: string | null;
   interested_area: string;
   name: string;
   email: string;
@@ -20,10 +21,7 @@ export interface ApplicationListItem {
   has_resume: boolean;
   resume_filename?: string | null;
   resume_size?: number | null;
-  interview_status?: string;
   availability_status?: string;
-  work_status?: string;
-  latest_score?: number | null;
   created_at: string;
   updated_at: string;
 }
@@ -32,6 +30,7 @@ export interface ApplicationDetail {
   id: number;
   reference_id: string;
   profile_type: string;
+  interest_category?: string | null;
   interested_area: string;
   name: string;
   email: string;
@@ -67,10 +66,7 @@ export interface ApplicationDetail {
 
   status: string;
   admin_notes?: string | null;
-  interview_status?: string;
   availability_status?: string;
-  work_status?: string;
-  latest_score?: number | null;
   created_at: string;
   updated_at: string;
 }
@@ -91,19 +87,10 @@ export interface DashboardStats {
   rejected_applications: number;
   accepted_applications: number;
 
-  interview_invited: number;
-  interview_attended: number;
-  interview_evaluated: number;
-
+  total_invitations: number;
   available_count: number;
   not_available_count: number;
   no_response_count: number;
-
-  ranked_count: number;
-  selected_count: number;
-  working_count: number;
-  completed_count: number;
-  rejected_work_count: number;
 
   profile_counts: Record<string, number>;
   recent_applications: ApplicationListItem[];
@@ -247,6 +234,8 @@ export const adminApi = {
     pageSize?: number;
     profileType?: string;
     status?: string;
+    role?: string;
+    category?: string;
     search?: string;
   } = {}): Promise<ApplicationListResponse> => {
     const query = new URLSearchParams();
@@ -254,6 +243,8 @@ export const adminApi = {
     if (params.pageSize) query.set('page_size', params.pageSize.toString());
     if (params.profileType && params.profileType !== 'all') query.set('profile_type', params.profileType);
     if (params.status && params.status !== 'all') query.set('status', params.status);
+    if (params.role && params.role.trim() && params.role !== 'all') query.set('role', params.role.trim());
+    if (params.category && params.category.trim() && params.category !== 'all') query.set('category', params.category.trim());
     if (params.search && params.search.trim()) query.set('search', params.search.trim());
 
     const res = await authFetch(`/api/admin/applications?${query.toString()}`);
@@ -424,260 +415,27 @@ export const adminApi = {
     return res.json();
   },
 
-  // ==========================================
-  // PHASE 3: INTERVIEW SESSIONS (ADMIN)
-  // ==========================================
-
-  getInterviews: async (params: {
-    page?: number;
-    pageSize?: number;
-    status?: string;
-    search?: string;
-  } = {}): Promise<AdminInterviewListResponse> => {
-    const query = new URLSearchParams();
-    if (params.page) query.set('page', params.page.toString());
-    if (params.pageSize) query.set('page_size', params.pageSize.toString());
-    if (params.status && params.status !== 'all') query.set('status', params.status);
-    if (params.search && params.search.trim()) query.set('search', params.search.trim());
-
-    const res = await authFetch(`/api/admin/interviews?${query.toString()}`);
-    if (!res.ok) {
-      const errorMsg = await parseError(res, 'Failed to fetch interview sessions.');
-      throw new Error(errorMsg);
-    }
-    return res.json();
-  },
-
-  getInterviewDetail: async (interviewId: number): Promise<AdminInterviewDetailResponse> => {
-    const res = await authFetch(`/api/admin/interviews/${interviewId}`);
-    if (!res.ok) {
-      const errorMsg = await parseError(res, 'Failed to fetch interview details.');
-      throw new Error(errorMsg);
-    }
-    return res.json();
-  },
-
-  // ==========================================
-  // PHASE 6: CANDIDATE RANKING & EVALUATION
-  // ==========================================
-
-  getRankings: async (params: RankingFilterParams = {}): Promise<CandidateRankingListResponse> => {
-    const query = new URLSearchParams();
-    if (params.page) query.set('page', params.page.toString());
-    if (params.pageSize) query.set('page_size', params.pageSize.toString());
-    if (params.domain && params.domain !== 'all') query.set('domain', params.domain);
-    if (params.applicationStatus && params.applicationStatus !== 'all') query.set('application_status', params.applicationStatus);
-    if (params.availabilityStatus && params.availabilityStatus !== 'all') query.set('availability_status', params.availabilityStatus);
-    if (params.interviewStatus && params.interviewStatus !== 'all') query.set('interview_status', params.interviewStatus);
-    if (params.evaluationStatus && params.evaluationStatus !== 'all') query.set('evaluation_status', params.evaluationStatus);
-    if (params.minScore !== undefined && params.minScore !== null) query.set('min_score', params.minScore.toString());
-    if (params.maxScore !== undefined && params.maxScore !== null) query.set('max_score', params.maxScore.toString());
-    if (params.search && params.search.trim()) query.set('search', params.search.trim());
-    if (params.projectId) query.set('project_id', params.projectId.toString());
-    if (params.onlyEvaluated) query.set('only_evaluated', 'true');
-
-    const res = await authFetch(`/api/admin/rankings?${query.toString()}`);
-    if (!res.ok) {
-      const errorMsg = await parseError(res, 'Failed to fetch candidate rankings.');
-      throw new Error(errorMsg);
-    }
-    return res.json();
-  },
-
-  // ==========================================
-  // PHASE 7: CANDIDATE SELECTION & ALLOCATION
-  // ==========================================
-
-  checkCandidateEligibility: async (
-    projectId: number,
-    candidateId: number
-  ): Promise<CandidateSelectionEligibilityResponse> => {
-    const res = await authFetch(
-      `/api/admin/projects/${projectId}/candidates/${candidateId}/eligibility`
-    );
-    if (!res.ok) {
-      const errorMsg = await parseError(res, 'Failed to verify eligibility.');
-      throw new Error(errorMsg);
-    }
-    return res.json();
-  },
-
-  selectCandidate: async (
-    projectId: number,
-    candidateId: number,
-    adminNotes?: string
-  ): Promise<ProjectAllocationResponse> => {
-    const res = await authFetch(
-      `/api/admin/projects/${projectId}/candidates/${candidateId}/select`,
-      {
-        method: 'POST',
-        body: JSON.stringify({ admin_notes: adminNotes }),
-      }
-    );
-    if (!res.ok) {
-      const errorMsg = await parseError(res, 'Failed to select candidate.');
-      throw new Error(errorMsg);
-    }
-    return res.json();
-  },
-
-  rejectCandidate: async (
-    projectId: number,
-    candidateId: number,
-    reason?: string
-  ): Promise<{
-    success: boolean;
-    application_id: number;
-    project_id: number;
-    candidate_name: string;
-    candidate_email: string;
-    work_status: string;
-    application_status: string;
-    reason?: string;
-    email_sent_successfully: boolean;
-    email_delivery_message?: string;
-    message: string;
-  }> => {
-    const res = await authFetch('/api/admin/allocations/reject', {
-      method: 'POST',
-      body: JSON.stringify({
-        project_id: projectId,
-        candidate_id: candidateId,
-        application_id: candidateId,
-        reason: reason?.trim() || undefined,
-      }),
-    });
-    if (!res.ok) {
-      const errorMsg = await parseError(res, 'Failed to reject candidate.');
-      throw new Error(errorMsg);
-    }
-    return res.json();
-  },
-
-  getProjectCapacity: async (projectId: number): Promise<ProjectCapacitySummary> => {
-    const res = await authFetch(`/api/admin/projects/${projectId}/capacity`);
-    if (!res.ok) {
-      const errorMsg = await parseError(res, 'Failed to fetch project capacity.');
-      throw new Error(errorMsg);
-    }
-    return res.json();
-  },
-
-  getAllocations: async (params: {
-    projectId?: number;
-    workStatus?: string;
-    search?: string;
-    page?: number;
-    pageSize?: number;
-  } = {}): Promise<ProjectAllocationListResponse> => {
-    const query = new URLSearchParams();
-    if (params.page) query.set('page', params.page.toString());
-    if (params.pageSize) query.set('page_size', params.pageSize.toString());
-    if (params.projectId) query.set('project_id', params.projectId.toString());
-    if (params.workStatus && params.workStatus !== 'all') query.set('work_status', params.workStatus);
-    if (params.search && params.search.trim()) query.set('search', params.search.trim());
-
-    const res = await authFetch(`/api/admin/allocations?${query.toString()}`);
-    if (!res.ok) {
-      const errorMsg = await parseError(res, 'Failed to fetch allocations.');
-      throw new Error(errorMsg);
-    }
-    return res.json();
-  },
-
-  getAllocationDetail: async (allocationId: number): Promise<ProjectAllocationResponse> => {
-    const res = await authFetch(`/api/admin/allocations/${allocationId}`);
-    if (!res.ok) {
-      const errorMsg = await parseError(res, 'Failed to fetch allocation detail.');
-      throw new Error(errorMsg);
-    }
-    return res.json();
-  },
-
-  resendSelectionEmail: async (allocationId: number): Promise<ProjectAllocationResponse> => {
-    const res = await authFetch(`/api/admin/allocations/${allocationId}/resend-email`, {
-      method: 'POST',
-    });
-    if (!res.ok) {
-      const errorMsg = await parseError(res, 'Failed to resend selection email.');
-      throw new Error(errorMsg);
-    }
-    return res.json();
-  },
-
-  // ==========================================
-  // PHASE 8: WORK EXECUTION & ATTENDANCE
-  // ==========================================
-
-  startWork: async (
-    allocationId: number,
-    payload?: { admin_notes?: string }
-  ): Promise<ProjectAllocationResponse> => {
-    const res = await authFetch(`/api/admin/allocations/${allocationId}/start`, {
-      method: 'POST',
-      body: JSON.stringify(payload || {}),
-    });
-    if (!res.ok) {
-      const errorMsg = await parseError(res, 'Failed to start work.');
-      throw new Error(errorMsg);
-    }
-    return res.json();
-  },
-
-  recordAttendance: async (
-    allocationId: number,
-    payload: { attendance_status: string; admin_notes?: string }
-  ): Promise<ProjectAllocationResponse> => {
-    const res = await authFetch(`/api/admin/allocations/${allocationId}/attendance`, {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    });
-    if (!res.ok) {
-      const errorMsg = await parseError(res, 'Failed to record attendance.');
-      throw new Error(errorMsg);
-    }
-    return res.json();
-  },
-
-  completeWork: async (
-    allocationId: number,
-    payload?: { completion_notes?: string }
-  ): Promise<ProjectAllocationResponse> => {
-    const res = await authFetch(`/api/admin/allocations/${allocationId}/complete`, {
-      method: 'POST',
-      body: JSON.stringify(payload || {}),
-    });
-    if (!res.ok) {
-      const errorMsg = await parseError(res, 'Failed to complete work.');
-      throw new Error(errorMsg);
-    }
-    return res.json();
-  },
-
-  getProjectWorkers: async (projectId: number): Promise<ProjectWorkersResponse> => {
-    const res = await authFetch(`/api/admin/projects/${projectId}/workers`);
-    if (!res.ok) {
-      const errorMsg = await parseError(res, 'Failed to fetch project workers.');
-      throw new Error(errorMsg);
-    }
-    return res.json();
-  },
 };
-
 
 export interface Project {
   id: number;
   name: string;
   institution: string;
+  role?: string | null;
+  category?: string | null;
   domain: string;
   work_date: string;
+  to_date?: string | null;
+  duration_days?: number | null;
   work_time: string;
+  start_time?: string | null;
   end_time?: string | null;
   mode: string;
   location?: string | null;
+  venue?: string | null;
   trainers_required: number;
   requirements?: string | null;
-  notes?: string | null;
+  admin_notes?: string | null;
   status: string;
   created_at: string;
   updated_at: string;
@@ -686,15 +444,21 @@ export interface Project {
 export interface ProjectCreatePayload {
   name: string;
   institution: string;
+  role?: string;
+  category?: string;
   domain: string;
   work_date: string;
-  work_time: string;
+  to_date?: string;
+  duration_days?: number;
+  work_time?: string;
+  start_time?: string;
   end_time?: string;
   mode: string;
   location?: string;
+  venue?: string;
   trainers_required?: number;
   requirements?: string;
-  notes?: string;
+  admin_notes?: string;
 }
 
 export interface ProjectListResponse {
@@ -716,25 +480,9 @@ export interface InvitationPreviewResponse {
   candidate_id: number;
   candidate_name: string;
   candidate_email: string;
-  candidate_phone: string;
-  candidate_domain?: string | null;
-  candidate_location?: string | null;
-  candidate_status: string;
-
-  project_name: string;
-  institution: string;
-  domain: string;
-  work_date: string;
-  work_time: string;
-  mode: string;
-  location?: string | null;
-  requirements?: string | null;
-
-  email_subject: string;
+  subject: string;
   email_body: string;
-  availability_yes_url: string;
-  availability_no_url: string;
-  interview_link: string;
+  project_summary: Record<string, any>;
 }
 
 export interface CreateInvitationPayload {
@@ -747,32 +495,34 @@ export interface CreateInvitationPayload {
 
 export interface CandidateInvitationResponse {
   id: number;
-  candidate_id: number;
+  application_id: number;
   project_id: number;
-  invitation_status: string;
-  availability_status: string;
-  work_status: string;
-  sent_at?: string | null;
-  token_expires_at?: string | null;
-  availability_responded_at?: string | null;
-  availability_notes?: string | null;
-
   candidate_name: string;
   candidate_email: string;
   candidate_phone: string;
+  candidate_city?: string | null;
   project_name: string;
   institution: string;
+  role?: string | null;
+  category?: string | null;
   domain: string;
   work_date: string;
+  to_date?: string | null;
+  duration_days?: number | null;
   work_time: string;
   mode: string;
-  location?: string | null;
-  requirements?: string | null;
-
+  location: string;
+  venue?: string | null;
+  availability_status: string;
+  invitation_status: string;
+  invitation_sent_at: string;
+  availability_responded_at?: string | null;
+  availability_notes?: string | null;
+  token_expires_at?: string | null;
+  availability_yes_url?: string | null;
+  availability_no_url?: string | null;
   email_sent_successfully: boolean;
-  email_notice?: string | null;
-  created_at: string;
-  updated_at: string;
+  email_delivery_message?: string | null;
 }
 
 export interface InvitationListResponse {
@@ -783,303 +533,332 @@ export interface InvitationListResponse {
   total_pages: number;
 }
 
-export interface AdminInterviewAnswerEvaluationItem {
-  technical_knowledge: number;
-  accuracy: number;
-  problem_solving: number;
-  communication: number;
-  teaching_ability: number;
-  topic_explanation: number;
-  total_score: number;
-  feedback?: string | null;
-  strengths?: string[] | null;
-  improvements?: string[] | null;
-  evaluation_status: string;
-  evaluation_provider?: string | null;
-  evaluation_model?: string | null;
-  prompt_version?: string | null;
+
+// ==========================================
+// REQ POST ADMIN TYPES & API
+// ==========================================
+
+export interface LocationCollegesInput {
+  location: string;
+  colleges: string[];
 }
 
-export interface AdminInterviewQuestionItem {
-  question_id: number;
-  question_index: number;
-  category: string;
-  question_text: string;
-  difficulty?: string | null;
-  expected_topics?: string[] | null;
-  reasoning_summary?: string | null;
-  has_audio?: boolean;
-  audio_storage_key?: string | null;
-  audio_mime_type?: string | null;
-  transcript?: string | null;
-  transcript_status?: string | null;
-  answer_text?: string | null;
-  answered_at?: string | null;
-  duration_seconds?: number | null;
-  evaluation?: AdminInterviewAnswerEvaluationItem | null;
-}
-
-export interface AdminInterviewOverallEvaluation {
-  technical_knowledge: number;
-  accuracy: number;
-  problem_solving: number;
-  communication: number;
-  teaching_ability: number;
-  topic_explanation: number;
-  total_score: number;
-  evaluation_status: string;
-  evaluation_summary?: string | null;
-  strengths?: string[] | null;
-  improvements?: string[] | null;
-  evaluation_provider?: string | null;
-  evaluation_model?: string | null;
-  prompt_version?: string | null;
-  evaluated_at?: string | null;
-}
-
-export interface AdminInterviewDetailResponse {
+export interface RequirementPostListItem {
   id: number;
-  invitation_id?: number | null;
-  application_id: number;
-  project_id?: number | null;
+  role: string;
+  no_of_days: number;
+  dates: string[];
+  location_colleges: LocationCollegesInput[];
+  trainers_required: number;
+  status: 'ACTIVE' | 'CLOSED';
+  created_by: string;
+  created_at: string;
+  closed_at?: string | null;
+  total_matched: number;
+  available_count: number;
+  not_available_count: number;
+  pending_count: number;
+}
 
-  candidate_name: string;
-  candidate_email: string;
-  candidate_phone: string;
-  project_name?: string | null;
-  domain: string;
+export interface RequirementPostCreatePayload {
+  role: string;
+  no_of_days: number;
+  dates: string[];
+  location_colleges: LocationCollegesInput[];
+  trainers_required: number;
+}
 
-  interview_status: string;
-  current_step: number;
-  total_steps: number;
+export interface RequirementPostCreateResponse extends RequirementPostListItem {
+  matched_count: number;
+  emailed_count: number;
+  message: string;
+}
 
-  stt_status?: string;
-  evaluation_status?: string;
+export interface CandidateSummary {
+  id: number;
+  name: string;
+  email: string;
+  phone?: string | null;
+  current_role?: string | null;
+  expertise?: string | null;
+  responded_at?: string | null;
+}
 
-  ai_provider?: string | null;
-  ai_model?: string | null;
-  prompt_version?: string | null;
+export interface CollegeBreakdown {
+  name: string;
+  available_count: number;
+  candidates: CandidateSummary[];
+}
 
-  total_score?: number | null;
-  technical_knowledge_score?: number | null;
-  accuracy_score?: number | null;
-  problem_solving_score?: number | null;
-  communication_score?: number | null;
-  teaching_ability_score?: number | null;
-  topic_explanation_score?: number | null;
+export interface LocationBreakdown {
+  name: string;
+  available_count: number;
+  colleges: CollegeBreakdown[];
+}
 
-  started_at?: string | null;
-  completed_at?: string | null;
+export interface RequirementPostBreakdown {
+  id: number;
+  role: string;
+  status: string;
+  trainers_required: number;
+  no_of_days: number;
+  dates: string[];
+  location_colleges: LocationCollegesInput[];
+  created_by: string;
+  created_at: string;
+  closed_at?: string | null;
+  total_matched: number;
+  available_count: number;
+  not_available_count: number;
+  pending_count: number;
+  locations_breakdown: LocationBreakdown[];
+}
+
+export const getRequirementPosts = async (): Promise<RequirementPostListItem[]> => {
+  const res = await authFetch('/api/admin/requirement-posts');
+  if (!res.ok) {
+    const errorMsg = await parseError(res, 'Failed to fetch requirement posts.');
+    throw new Error(errorMsg);
+  }
+  return res.json();
+};
+
+export const createRequirementPost = async (payload: RequirementPostCreatePayload): Promise<RequirementPostCreateResponse> => {
+  const res = await authFetch('/api/admin/requirement-posts', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const errorMsg = await parseError(res, 'Failed to create requirement post.');
+    throw new Error(errorMsg);
+  }
+  return res.json();
+};
+
+export const closeRequirementPost = async (id: number): Promise<RequirementPostListItem> => {
+  const res = await authFetch(`/api/admin/requirement-posts/${id}/close`, {
+    method: 'PATCH',
+  });
+  if (!res.ok) {
+    const errorMsg = await parseError(res, 'Failed to close requirement post.');
+    throw new Error(errorMsg);
+  }
+  return res.json();
+};
+
+export const getRequirementBreakdown = async (id: number): Promise<RequirementPostBreakdown> => {
+  const res = await authFetch(`/api/admin/requirement-posts/${id}/breakdown`);
+  if (!res.ok) {
+    const errorMsg = await parseError(res, 'Failed to fetch requirement breakdown.');
+    throw new Error(errorMsg);
+  }
+  return res.json();
+};
+
+export const downloadDatabaseBackup = async (): Promise<{ filename: string; downloadedAt: string }> => {
+  const res = await authFetch('/api/admin/dashboard/export-excel');
+  if (!res.ok) {
+    const errorMsg = await parseError(res, 'Failed to export database backup.');
+    throw new Error(errorMsg);
+  }
+
+  const disposition = res.headers.get('Content-Disposition') || '';
+  const match = disposition.match(/filename="([^"]+)"/i);
+  const filename = match ? match[1] : `aadhira_db_backup_${new Date().toISOString().slice(0, 10)}.xlsx`;
+
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+
+  const downloadedAt = new Date().toISOString();
+  localStorage.setItem('aadhira_last_backup_at', downloadedAt);
+  return { filename, downloadedAt };
+};
+
+export const downloadFullBackupZip = async (): Promise<{ filename: string; downloadedAt: string }> => {
+  const res = await authFetch('/api/admin/dashboard/export-backup-zip');
+  if (!res.ok) {
+    const errorMsg = await parseError(res, 'Failed to export full backup archive.');
+    throw new Error(errorMsg);
+  }
+
+  const disposition = res.headers.get('Content-Disposition') || '';
+  const match = disposition.match(/filename="([^"]+)"/i);
+  const filename = match ? match[1] : `aadhira_full_backup_${new Date().toISOString().slice(0, 10)}.zip`;
+
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+
+  const downloadedAt = new Date().toISOString();
+  localStorage.setItem('aadhira_last_backup_at', downloadedAt);
+  return { filename, downloadedAt };
+};
+
+export interface OldRecordsPreview {
+  older_than_days: number;
+  cutoff_date: string;
+  applications_count: number;
+  invitations_count: number;
+  responses_count: number;
+  freed_mb: number;
+}
+
+export interface DeleteOldRecordsResult {
+  older_than_days: number;
+  cutoff_date: string;
+  deleted_applications: number;
+  deleted_invitations: number;
+  deleted_responses: number;
+  freed_mb: number;
+}
+
+export const previewOldRecords = async (olderThanDays: number): Promise<OldRecordsPreview> => {
+  const res = await authFetch(`/api/admin/dashboard/old-records/count?older_than_days=${olderThanDays}`);
+  if (!res.ok) {
+    const errorMsg = await parseError(res, 'Failed to check old records.');
+    throw new Error(errorMsg);
+  }
+  return res.json();
+};
+
+export const deleteOldRecords = async (olderThanDays: number): Promise<DeleteOldRecordsResult> => {
+  const res = await authFetch(`/api/admin/dashboard/old-records?older_than_days=${olderThanDays}`, {
+    method: 'DELETE',
+  });
+  if (!res.ok) {
+    const errorMsg = await parseError(res, 'Failed to delete old records.');
+    throw new Error(errorMsg);
+  }
+  return res.json();
+};
+
+// ==========================================
+// DISPLAY GALLERY ADMIN TYPES & API
+// ==========================================
+
+export type GallerySection = 'hero' | 'mou' | 'about';
+
+export interface AdminGalleryImage {
+  id: number;
+  section: GallerySection;
+  title?: string | null;
+  alt_text: string;
+  display_order: number;
+  is_active: boolean;
+  source_type: 'upload' | 'url';
+  src: string;
+  content_type?: string | null;
+  file_size?: number | null;
   created_at: string;
   updated_at: string;
-
-  questions: AdminInterviewQuestionItem[];
-  overall_evaluation?: AdminInterviewOverallEvaluation | null;
-  evaluation_notice?: string | null;
-  audio_notice?: string | null;
 }
 
-export interface AdminInterviewListItem {
-  id: number;
-  invitation_id?: number | null;
-  application_id: number;
-  candidate_name: string;
-  candidate_email: string;
-  project_name?: string | null;
-  domain: string;
-  interview_status: string;
-  stt_status?: string;
-  evaluation_status?: string;
-  total_score?: number | null;
-  current_step: number;
-  total_steps: number;
-  started_at?: string | null;
-  completed_at?: string | null;
-  created_at: string;
-}
+const resolveAdminGallerySrc = (src: string): string => {
+  if (!src) return src;
+  if (src.startsWith('http://') || src.startsWith('https://')) return src;
+  return `${API_BASE}${src}`;
+};
 
-export interface AdminInterviewListResponse {
-  items: AdminInterviewListItem[];
-  total: number;
-  page: number;
-  page_size: number;
-  total_pages: number;
-}
+export const getAdminGallery = async (section?: GallerySection): Promise<AdminGalleryImage[]> => {
+  const query = section ? `?section=${encodeURIComponent(section)}` : '';
+  const res = await authFetch(`/api/admin/gallery${query}`);
+  if (!res.ok) {
+    const errorMsg = await parseError(res, 'Failed to load display gallery images.');
+    throw new Error(errorMsg);
+  }
+  const items: AdminGalleryImage[] = await res.json();
+  return items.map((item) => ({ ...item, src: resolveAdminGallerySrc(item.src) }));
+};
 
-// ==========================================
-// PHASE 6: CANDIDATE RANKING INTERFACES
-// ==========================================
+export const uploadGalleryImage = async (payload: {
+  alt_text: string;
+  section?: GallerySection;
+  title?: string;
+  is_active?: boolean;
+  file?: File;
+  image_url?: string;
+}): Promise<AdminGalleryImage> => {
+  const formData = new FormData();
+  formData.append('alt_text', payload.alt_text);
+  formData.append('section', payload.section ?? 'hero');
+  if (payload.title && payload.title.trim()) {
+    formData.append('title', payload.title.trim());
+  }
+  formData.append('is_active', String(payload.is_active ?? true));
+  if (payload.file) {
+    formData.append('file', payload.file);
+  } else if (payload.image_url) {
+    formData.append('image_url', payload.image_url.trim());
+  }
 
-export interface CandidateRankingItem {
-  rank?: number | null;
-  candidate_id: number;
-  application_id: number;
-  reference_id: string;
-  candidate_name: string;
-  candidate_email: string;
-  candidate_phone: string;
-  domain: string;
-  project_id?: number | null;
-  project_name?: string | null;
-  institution?: string | null;
-  application_status: string;
-  availability_status?: string | null;
-  invitation_id?: number | null;
-  interview_id?: number | null;
-  interview_status: string;
-  stt_status?: string | null;
-  evaluation_status?: string | null;
-  is_rankable: boolean;
-  overall_score?: number | null;
-  technical_knowledge_score?: number | null;
-  accuracy_score?: number | null;
-  problem_solving_score?: number | null;
-  communication_score?: number | null;
-  teaching_ability_score?: number | null;
-  topic_explanation_score?: number | null;
-  evaluation_summary?: string | null;
-  has_audio?: boolean;
-  has_transcript?: boolean;
-  interview_completed_at?: string | null;
-  created_at: string;
+  const res = await authFetch('/api/admin/gallery', {
+    method: 'POST',
+    body: formData,
+  });
+  if (!res.ok) {
+    const errorMsg = await parseError(res, 'Failed to add gallery image.');
+    throw new Error(errorMsg);
+  }
+  const item: AdminGalleryImage = await res.json();
+  return { ...item, src: resolveAdminGallerySrc(item.src) };
+};
 
-  // Phase 7: Selection & Allocation metadata
-  work_status?: string;
-  is_selected?: boolean;
-  allocation_id?: number | null;
-  selected_at?: string | null;
-  selected_by?: string | null;
-  is_eligible_for_selection?: boolean;
-  ineligibility_reasons?: string[];
-}
+export const updateGalleryImage = async (
+  id: number,
+  payload: { title?: string; alt_text?: string; is_active?: boolean; display_order?: number }
+): Promise<AdminGalleryImage> => {
+  const res = await authFetch(`/api/admin/gallery/${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const errorMsg = await parseError(res, 'Failed to update gallery image.');
+    throw new Error(errorMsg);
+  }
+  const item: AdminGalleryImage = await res.json();
+  return { ...item, src: resolveAdminGallerySrc(item.src) };
+};
 
-export interface CandidateRankingListResponse {
-  items: CandidateRankingItem[];
-  total: number;
-  page: number;
-  page_size: number;
-  total_pages: number;
-  total_evaluated: number;
-  average_score?: number | null;
-  highest_score?: number | null;
-  lowest_score?: number | null;
-}
+export const reorderGalleryImages = async (
+  orderedIds: number[],
+  section?: GallerySection
+): Promise<AdminGalleryImage[]> => {
+  const query = section ? `?section=${encodeURIComponent(section)}` : '';
+  const res = await authFetch(`/api/admin/gallery/reorder${query}`, {
+    method: 'POST',
+    body: JSON.stringify({ ordered_ids: orderedIds }),
+  });
+  if (!res.ok) {
+    const errorMsg = await parseError(res, 'Failed to reorder gallery images.');
+    throw new Error(errorMsg);
+  }
+  const items: AdminGalleryImage[] = await res.json();
+  return items.map((item) => ({ ...item, src: resolveAdminGallerySrc(item.src) }));
+};
 
-export interface RankingFilterParams {
-  page?: number;
-  pageSize?: number;
-  domain?: string;
-  applicationStatus?: string;
-  availabilityStatus?: string;
-  interviewStatus?: string;
-  evaluationStatus?: string;
-  minScore?: number;
-  maxScore?: number;
-  search?: string;
-  projectId?: number;
-  onlyEvaluated?: boolean;
-}
+export const deleteGalleryImage = async (id: number): Promise<void> => {
+  const res = await authFetch(`/api/admin/gallery/${id}`, {
+    method: 'DELETE',
+  });
+  if (!res.ok) {
+    const errorMsg = await parseError(res, 'Failed to delete gallery image.');
+    throw new Error(errorMsg);
+  }
+};
 
-// ==========================================
-// PHASE 7: CANDIDATE SELECTION INTERFACES
-// ==========================================
-
-export interface CandidateSelectionEligibilityResponse {
-  eligible: boolean;
-  candidate_id: number;
-  project_id: number;
-  candidate_name: string;
-  candidate_email: string;
-  project_name: string;
-  institution: string;
-  domain: string;
-  work_date: string;
-  work_time: string;
-  mode: string;
-  location: string;
-  availability_status?: string | null;
-  interview_status: string;
-  evaluation_status?: string | null;
-  overall_score?: number | null;
-  is_already_selected: boolean;
-  is_capacity_reached: boolean;
-  has_schedule_conflict: boolean;
-  conflict_project_name?: string | null;
-  reasons: string[];
-}
-
-export interface ProjectCapacitySummary {
-  project_id: number;
-  project_name: string;
-  institution: string;
-  domain: string;
-  work_date: string;
-  work_time: string;
-  mode: string;
-  location: string;
-  trainers_required: number;
-  allocated_count: number;
-  available_slots: number;
-  is_full: boolean;
-}
-
-export interface ProjectAllocationResponse {
-  id: number;
-  project_id: number;
-  application_id: number;
-  interview_id?: number | null;
-  work_status: string;
-  allocated_at: string;
-  allocated_by?: string | null;
-  admin_notes?: string | null;
-
-  // Phase 8: Attendance & Work Execution
-  attendance_status: string;
-  started_at?: string | null;
-  started_by?: string | null;
-  completed_at?: string | null;
-  completed_by?: string | null;
-  completion_notes?: string | null;
-
-  notification_status?: string | null;
-  notification_sent_at?: string | null;
-  candidate_name?: string | null;
-  candidate_email?: string | null;
-  candidate_phone?: string | null;
-  project_name?: string | null;
-  institution?: string | null;
-  domain?: string | null;
-  work_date?: string | null;
-  work_time?: string | null;
-  mode?: string | null;
-  location?: string | null;
-  email_sent_successfully: boolean;
-  email_delivery_message?: string | null;
-}
-
-export interface ProjectAllocationListResponse {
-  items: ProjectAllocationResponse[];
-  total: number;
-  page: number;
-  page_size: number;
-  total_pages: number;
-}
-
-export interface ProjectWorkerMetrics {
-  trainers_required: number;
-  selected_count: number;
-  working_count: number;
-  present_count: number;
-  absent_count: number;
-  completed_count: number;
-  remaining_slots: number;
-}
-
-export interface ProjectWorkersResponse {
-  project: ProjectCapacitySummary;
-  metrics: ProjectWorkerMetrics;
-  workers: ProjectAllocationResponse[];
-}
 
 
 

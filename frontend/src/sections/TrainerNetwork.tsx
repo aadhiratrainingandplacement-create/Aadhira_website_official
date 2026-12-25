@@ -9,6 +9,7 @@ import {
   ArrowRight,
   GraduationCap,
 } from 'lucide-react';
+import { m } from 'framer-motion';
 import { TRAINER_OPPORTUNITIES } from '../data/company';
 
 const benefitIcons = [
@@ -21,7 +22,14 @@ const benefitIcons = [
 
 export const TrainerNetwork: React.FC = () => {
   return (
-    <section className="py-20 lg:py-28 bg-white" id="trainer-network">
+    <m.section
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
+      className="py-20 lg:py-28 bg-white"
+      id="trainer-network"
+    >
       <div className="max-w-7xl mx-auto px-6">
         <div className="rounded-2xl bg-surface-leaf border border-border-neutral p-8 md:p-12 lg:p-16 shadow-subtle">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
@@ -147,6 +155,6 @@ export const TrainerNetwork: React.FC = () => {
           </div>
         </div>
       </div>
-    </section>
+    </m.section>
   );
 };

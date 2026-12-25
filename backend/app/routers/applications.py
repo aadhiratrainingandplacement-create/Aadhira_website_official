@@ -1,3 +1,5 @@
+import json
+import logging
 from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, status, Form, UploadFile, File, Query, Response
 from sqlalchemy.orm import Session
@@ -17,7 +19,10 @@ from app.services.application_service import (
     list_applications,
     map_application_to_detail,
 )
+from app.services.email_service import send_application_received_email
 from app.dependencies.auth import get_current_admin
+
+logger = logging.getLogger("aadhira.applications")
 
 router = APIRouter(tags=["Applications"])
 
@@ -28,7 +33,9 @@ router = APIRouter(tags=["Applications"])
 @router.post("/api/applications", response_model=PublicApplicationResponse, status_code=status.HTTP_201_CREATED)
 async def submit_application(
     profile_type: str = Form(...),
-    interested_area: str = Form(...),
+    interest_category: Optional[str] = Form(None),
+    interested_subtopics: Optional[str] = Form(None),
+    interested_area: Optional[str] = Form(None),
     name: str = Form(...),
     email: str = Form(...),
     phone: str = Form(...),
@@ -49,26 +56,54 @@ async def submit_application(
     training_requirement: Optional[str] = Form(None),
     number_of_students: Optional[str] = Form(None),
     additional_information: Optional[str] = Form(None),
-    resume: Optional[UploadFile] = File(None),
+    resume: UploadFile = File(...),
     db: Session = Depends(get_db),
 ):
     # Normalize profile type
     raw_type = profile_type.lower().strip()
     profile_map = {
-        "student": "student",
         "trainer": "trainer",
-        "faculty": "trainer",
+        "faculty": "faculty",
         "working professional": "professional",
         "professional": "professional",
-        "institution": "institution",
-        "institution representative": "institution",
+        "freelancer": "freelancer",
+        "available for job": "available_for_job",
+        "available_for_job": "available_for_job",
     }
-    clean_profile = profile_map.get(raw_type, raw_type)
-    if clean_profile not in ["student", "trainer", "institution", "professional"]:
+    clean_profile = profile_map.get(raw_type)
+    if not clean_profile:
+        if raw_type in ["student", "institution", "institution representative"]:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Registration for '{profile_type}' is no longer accepted. Please apply as Trainer, Faculty, Working Professional, Freelancer, or Available for Job."
+            )
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Invalid profile type '{profile_type}'. Must be Student, Trainer, Institution, or Professional."
+            detail=f"Invalid profile type '{profile_type}'. Must be Trainer, Faculty, Working Professional, Freelancer, or Available for Job."
         )
+
+    # Subtopics parsing & validation
+    subtopics: list[str] = []
+    if interested_subtopics and interested_subtopics.strip():
+        try:
+            parsed = json.loads(interested_subtopics)
+            if isinstance(parsed, list):
+                subtopics = [str(s).strip() for s in parsed if str(s).strip()]
+            elif isinstance(parsed, str) and parsed.strip():
+                subtopics = [s.strip() for s in parsed.split(",") if s.strip()]
+        except Exception:
+            subtopics = [s.strip() for s in interested_subtopics.split(",") if s.strip()]
+    elif interested_area and interested_area.strip():
+        subtopics = [s.strip() for s in interested_area.split(",") if s.strip()]
+
+    if not subtopics:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="At least one area of interest subtopic must be provided."
+        )
+
+    clean_interested_area = ", ".join(subtopics)
+    clean_category = interest_category.strip() if interest_category else None
 
     if not name.strip() or not email.strip() or not phone.strip():
         raise HTTPException(
@@ -100,27 +135,32 @@ async def submit_application(
             )
         clean_pincode = normalized_pin
 
-    resume_filename = None
-    resume_content = None
-    resume_content_type = None
-    resume_size = None
+    if not resume or not resume.filename:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Resume / Profile document is required."
+        )
 
-    if resume and resume.filename:
-        # Read resume bytes
-        raw_bytes = await resume.read()
-        if len(raw_bytes) > 0:
-            clean_filename, mime_type = validate_resume_file(resume.filename, raw_bytes)
-            resume_filename = clean_filename
-            resume_content = raw_bytes
-            resume_content_type = mime_type
-            resume_size = len(raw_bytes)
+    raw_bytes = await resume.read()
+    if len(raw_bytes) == 0:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Uploaded resume file is empty."
+        )
+
+    clean_filename, mime_type = validate_resume_file(resume.filename, raw_bytes)
+    resume_filename = clean_filename
+    resume_content = raw_bytes
+    resume_content_type = mime_type
+    resume_size = len(raw_bytes)
 
     reference_id = generate_reference_id(db, clean_profile)
 
     new_app = Application(
         reference_id=reference_id,
         profile_type=clean_profile,
-        interested_area=interested_area.strip(),
+        interest_category=clean_category,
+        interested_area=clean_interested_area,
         name=name.strip(),
         email=email.strip().lower(),
         phone=phone.strip(),
@@ -152,6 +192,16 @@ async def submit_application(
     db.commit()
     db.refresh(new_app)
 
+    # Automatic acknowledgment email on application submission (Part F)
+    try:
+        send_application_received_email(
+            to_email=new_app.email,
+            candidate_name=new_app.name,
+            reference_id=new_app.reference_id,
+        )
+    except Exception as exc:
+        logger.warning(f"Could not dispatch automatic application acknowledgment email: {exc}")
+
     return PublicApplicationResponse(
         success=True,
         reference_id=new_app.reference_id,
@@ -168,6 +218,8 @@ def get_admin_applications(
     page_size: int = Query(20, ge=1, le=100),
     profile_type: Optional[str] = Query(None),
     status: Optional[str] = Query(None),
+    role: Optional[str] = Query(None),
+    category: Optional[str] = Query(None),
     search: Optional[str] = Query(None),
     current_admin: Admin = Depends(get_current_admin),
     db: Session = Depends(get_db),
@@ -178,6 +230,8 @@ def get_admin_applications(
         page_size=page_size,
         profile_type=profile_type,
         status_filter=status,
+        role=role,
+        category=category,
         search=search,
     )
 

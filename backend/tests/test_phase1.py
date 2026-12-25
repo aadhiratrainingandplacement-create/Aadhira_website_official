@@ -2,8 +2,6 @@ import io
 from app.models.application import Application
 from app.models.project import Project
 from app.models.invitation import CandidateInvitation
-from app.models.interview import Interview
-from app.models.allocation import ProjectAllocation
 
 
 def test_health_check(client):
@@ -14,7 +12,8 @@ def test_health_check(client):
     assert "Aadhira" in data["service"]
 
 
-def test_submit_application_student(client, db_session):
+def test_submit_application_student_rejected(client):
+    pdf_bytes = b"%PDF-1.4\n%dummy\n%%EOF"
     payload = {
         "profile_type": "Student",
         "interested_area": "Technical Training",
@@ -26,21 +25,44 @@ def test_submit_application_student(client, db_session):
         "state": "Tamil Nadu",
         "pincode": "600002",
         "country": "India",
-        "college": "Anna University",
-        "department": "Computer Science",
-        "year_of_study": "Final Year",
-        "additional_information": "Excited for placements",
     }
-    response = client.post("/api/applications", data=payload)
+    files = {"resume": ("resume.pdf", io.BytesIO(pdf_bytes), "application/pdf")}
+    response = client.post("/api/applications", data=payload, files=files)
+    assert response.status_code == 400
+    assert "no longer accepted" in response.json()["detail"]
+
+
+def test_submit_application_freelancer(client, db_session):
+    pdf_bytes = b"%PDF-1.4\n%dummy\n%%EOF"
+    payload = {
+        "profile_type": "Freelancer",
+        "interest_category": "Technology",
+        "interested_area": "Full-Stack Web Development, Cloud Computing",
+        "name": "Aadhira Freelancer",
+        "email": "freelancer@example.com",
+        "phone": "9876543210",
+        "address_line1": "123 Anna Salai",
+        "city": "Chennai",
+        "state": "Tamil Nadu",
+        "pincode": "600002",
+        "country": "India",
+        "current_role": "Freelance Consultant",
+        "experience": "3 - 5 Years",
+        "expertise": "FastAPI, React",
+    }
+    files = {"resume": ("freelancer_cv.pdf", io.BytesIO(pdf_bytes), "application/pdf")}
+    response = client.post("/api/applications", data=payload, files=files)
     assert response.status_code == 201
     data = response.json()
     assert data["success"] is True
-    assert data["reference_id"].startswith("ADH-STU-2026-")
+    assert data["reference_id"].startswith("ADH-FLC-2026-")
 
     # Verify database persistence
-    app = db_session.query(Application).filter(Application.email == "student@example.com").first()
+    app = db_session.query(Application).filter(Application.email == "freelancer@example.com").first()
     assert app is not None
-    assert app.name == "Aadhira Student"
+    assert app.name == "Aadhira Freelancer"
+    assert app.profile_type == "freelancer"
+    assert app.interest_category == "Technology"
     assert app.status == "NEW"
     assert app.city == "Chennai"
 
@@ -79,8 +101,9 @@ def test_submit_application_trainer_with_pdf(client, db_session):
 
 
 def test_submit_application_invalid_pin(client):
+    pdf_bytes = b"%PDF-1.4\n%dummy\n%%EOF"
     payload = {
-        "profile_type": "Student",
+        "profile_type": "Trainer",
         "interested_area": "Technical Training",
         "name": "Invalid Pin User",
         "email": "invalidpin@example.com",
@@ -89,8 +112,12 @@ def test_submit_application_invalid_pin(client):
         "city": "Madurai",
         "state": "Tamil Nadu",
         "pincode": "000000",  # Invalid Indian PIN code
+        "current_role": "Instructor",
+        "experience": "1 - 3 Years",
+        "expertise": "Python",
     }
-    response = client.post("/api/applications", data=payload)
+    files = {"resume": ("resume.pdf", io.BytesIO(pdf_bytes), "application/pdf")}
+    response = client.post("/api/applications", data=payload, files=files)
     assert response.status_code == 400
     assert "PIN code" in response.json()["detail"]
 
@@ -255,38 +282,17 @@ def test_admin_dashboard_metrics(client, admin_auth_headers, db_session):
     db_session.commit()
     db_session.refresh(project)
 
-    # Seed Invitation & Interview for candidate 2
+    # Seed Invitation for candidate 2
     invitation = CandidateInvitation(
         application_id=app2.id,
         project_id=project.id,
         availability_token="avail-tok-123",
-        interview_token="inter-tok-123",
         availability_status="AVAILABLE",
-        interview_status="EVALUATED",
+        invitation_status="SENT",
     )
     db_session.add(invitation)
     db_session.commit()
     db_session.refresh(invitation)
-
-    interview = Interview(
-        invitation_id=invitation.id,
-        application_id=app2.id,
-        project_id=project.id,
-        interview_status="EVALUATED",
-        total_score=88,
-    )
-    db_session.add(interview)
-    db_session.commit()
-
-    # Seed Allocation for candidate 2
-    allocation = ProjectAllocation(
-        project_id=project.id,
-        application_id=app2.id,
-        interview_id=interview.id,
-        work_status="WORKING",
-    )
-    db_session.add(allocation)
-    db_session.commit()
 
     # Test Dashboard API
     res = client.get("/api/admin/dashboard", headers=admin_auth_headers)
@@ -296,100 +302,9 @@ def test_admin_dashboard_metrics(client, admin_auth_headers, db_session):
     assert stats["total_applications"] == 2
     assert stats["new_applications"] == 1
     assert stats["shortlisted_applications"] == 1
-    assert stats["interview_evaluated"] >= 1
+    assert stats["total_invitations"] == 1
     assert stats["available_count"] == 1
-    assert stats["ranked_count"] == 1
-    assert stats["working_count"] == 1
+    assert stats["not_available_count"] == 0
     assert stats["profile_counts"]["student"] == 1
     assert stats["profile_counts"]["trainer"] == 1
 
-
-def test_dashboard_interview_attended_vs_evaluated_distinction(client, admin_auth_headers, db_session):
-    """
-    Verifies that dashboard correctly distinguishes:
-    - interview_attended: candidate who has started (IN_PROGRESS or COMPLETED)
-    - interview_evaluated: candidate who has COMPLETED with non-null total_score
-    """
-    # 1. Candidate in-progress (started, not yet completed)
-    app_prog = Application(
-        reference_id="ADH-DIST-001",
-        profile_type="trainer",
-        interested_area="Technical Training",
-        name="Candidate InProgress",
-        email="prog@test.com",
-        phone="9999999911",
-        status="SHORTLISTED",
-    )
-    # 2. Candidate completed (evaluated)
-    app_comp = Application(
-        reference_id="ADH-DIST-002",
-        profile_type="trainer",
-        interested_area="Technical Training",
-        name="Candidate Evaluated",
-        email="comp@test.com",
-        phone="9999999912",
-        status="SHORTLISTED",
-    )
-    db_session.add_all([app_prog, app_comp])
-    db_session.flush()
-
-    proj = Project(
-        name="Dashboard Distinction Project",
-        institution="Amrita Vishwa Vidyapeetham",
-        domain="Python",
-        work_date="2026-10-25",
-        work_time="10:00 AM",
-        mode="ONLINE",
-        location="Remote",
-    )
-    db_session.add(proj)
-    db_session.flush()
-
-    # Invitation 1: started, ATTENDED
-    inv_prog = CandidateInvitation(
-        application_id=app_prog.id,
-        project_id=proj.id,
-        availability_token="tok_avail_p1",
-        interview_token="tok_int_p1",
-        availability_status="AVAILABLE",
-        interview_status="ATTENDED",
-    )
-    # Invitation 2: completed, EVALUATED
-    inv_comp = CandidateInvitation(
-        application_id=app_comp.id,
-        project_id=proj.id,
-        availability_token="tok_avail_p2",
-        interview_token="tok_int_p2",
-        availability_status="AVAILABLE",
-        interview_status="EVALUATED",
-    )
-    db_session.add_all([inv_prog, inv_comp])
-    db_session.flush()
-
-    # Interview 1: IN_PROGRESS, no score
-    int_prog = Interview(
-        invitation_id=inv_prog.id,
-        application_id=app_prog.id,
-        project_id=proj.id,
-        interview_status="IN_PROGRESS",
-        total_score=None,
-    )
-    # Interview 2: COMPLETED, score = 92
-    int_comp = Interview(
-        invitation_id=inv_comp.id,
-        application_id=app_comp.id,
-        project_id=proj.id,
-        interview_status="COMPLETED",
-        total_score=92,
-    )
-    db_session.add_all([int_prog, int_comp])
-    db_session.commit()
-
-    res = client.get("/api/admin/dashboard", headers=admin_auth_headers)
-    assert res.status_code == 200
-    stats = res.json()
-
-    assert stats["interview_attended"] >= 2
-    assert stats["interview_evaluated"] >= 1
-    # Both candidates attended, but only Candidate 2 is evaluated
-    assert stats["interview_attended"] > stats["interview_evaluated"]

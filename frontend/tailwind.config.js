@@ -26,6 +26,7 @@ export default {
       },
       fontFamily: {
         display: ["'Plus Jakarta Sans'", "sans-serif"],
+        brand: ["'Cinzel'", "Georgia", "serif"],
         body: ["Inter", "sans-serif"],
         sans: ["Inter", "sans-serif"],
       },

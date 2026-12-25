@@ -10,18 +10,23 @@ const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 export const submitApplication = async (
   formData: ApplicationFormData
 ): Promise<ApplicationSubmissionResponse> => {
-  const applicantName =
-    formData.name || formData.contactPerson || formData.institutionName;
-  if (!applicantName || !formData.email || !formData.phone) {
+  const applicantName = formData.name?.trim();
+  if (!applicantName || !formData.email?.trim() || !formData.phone?.trim()) {
     throw new Error('Required applicant details missing (Name, Email, Phone are required).');
   }
 
   const payload = new FormData();
   payload.append('profile_type', formData.applicantType);
+  if (formData.interestCategory) {
+    payload.append('interest_category', formData.interestCategory);
+  }
+  if (formData.interestedSubtopics && formData.interestedSubtopics.length > 0) {
+    payload.append('interested_subtopics', JSON.stringify(formData.interestedSubtopics));
+  }
   payload.append('interested_area', formData.interestedArea);
   payload.append('name', applicantName);
-  payload.append('email', formData.email);
-  payload.append('phone', formData.phone);
+  payload.append('email', formData.email.trim());
+  payload.append('phone', formData.phone.trim());
 
   if (formData.addressLine1) payload.append('address_line1', formData.addressLine1);
   if (formData.addressLine2) payload.append('address_line2', formData.addressLine2);
@@ -30,18 +35,9 @@ export const submitApplication = async (
   if (formData.pincode) payload.append('pincode', formData.pincode);
   if (formData.country) payload.append('country', formData.country);
 
-  if (formData.collegeName) payload.append('college', formData.collegeName);
-  if (formData.department) payload.append('department', formData.department);
-  if (formData.yearOfStudy) payload.append('year_of_study', formData.yearOfStudy);
-
   if (formData.currentRole) payload.append('current_role', formData.currentRole);
   if (formData.experience) payload.append('experience', formData.experience);
   if (formData.expertiseDomain) payload.append('expertise', formData.expertiseDomain);
-
-  if (formData.institutionName) payload.append('institution_name', formData.institutionName);
-  if (formData.contactPerson) payload.append('contact_person', formData.contactPerson);
-  if (formData.trainingRequirement) payload.append('training_requirement', formData.trainingRequirement);
-  if (formData.numberOfStudents) payload.append('number_of_students', formData.numberOfStudents);
 
   if (formData.message) payload.append('additional_information', formData.message);
 
@@ -112,11 +108,16 @@ export interface PublicAvailabilityVerifyResponse {
   candidate_name: string;
   project_name: string;
   institution: string;
+  role?: string | null;
+  category?: string | null;
   domain: string;
   work_date: string;
+  to_date?: string | null;
+  duration_days?: number | null;
   work_time: string;
   mode: string;
   location?: string | null;
+  venue?: string | null;
   requirements?: string | null;
   message: string;
 }
@@ -157,132 +158,103 @@ export const submitAvailabilityResponse = async (
   return data;
 };
 
+
 // ==========================================
-// PHASE 3: PUBLIC CANDIDATE INTERVIEW
+// REQ POST: PUBLIC REQUIREMENT RESPONSE
 // ==========================================
 
-export interface PublicQuestionResponse {
-  question_id: number;
-  question_index: number;
-  category: string;
-  question_text: string;
-  is_final_topic: boolean;
+export interface LocationCollegesInput {
+  location: string;
+  colleges: string[];
 }
 
-export interface PublicInterviewVerifyResponse {
+export interface PublicRequirementVerifyResponse {
   valid: boolean;
-  is_expired: boolean;
-  can_start: boolean;
-  interview_status: string;
-  candidate_name: string;
-  project_name?: string | null;
-  domain: string;
-  total_questions: number;
-  current_step: number;
-  message: string;
-  expires_at?: string | null;
+  is_closed?: boolean;
+  already_responded?: boolean;
+  current_status?: string;
+  candidate_name?: string;
+  role: string;
+  no_of_days: number;
+  dates: string[];
+  location_colleges: LocationCollegesInput[];
+  trainers_required: number;
+  chosen_location?: string | null;
+  chosen_college?: string | null;
+  message?: string;
 }
 
-export interface PublicInterviewSessionResponse {
-  interview_id: number;
-  interview_status: string;
-  current_step: number;
-  total_steps: number;
-  is_completed: boolean;
-  candidate_name: string;
-  domain: string;
-  current_question?: PublicQuestionResponse | null;
-  answers_submitted: number;
-  message?: string | null;
-}
-
-export interface PublicSubmitAnswerResponse {
+export interface PublicRequirementSubmitResponse {
   success: boolean;
-  question_index: number;
-  next_question_index?: number | null;
-  is_completed: boolean;
-  interview_status: string;
+  availability_status: string;
+  chosen_location?: string | null;
+  chosen_college?: string | null;
+  candidate_name: string;
+  role: string;
   message: string;
-  next_question?: PublicQuestionResponse | null;
 }
 
-export const verifyInterviewToken = async (token: string): Promise<PublicInterviewVerifyResponse> => {
-  const res = await fetch(`${API_BASE}/api/public/interview/verify?token=${encodeURIComponent(token)}`);
+export const verifyRequirementToken = async (token: string): Promise<PublicRequirementVerifyResponse> => {
+  const res = await fetch(`${API_BASE}/api/public/requirement/verify?token=${encodeURIComponent(token)}`);
   const data = await res.json();
   if (!res.ok) {
-    throw new Error(data.detail || 'Invalid or expired interview token.');
+    throw new Error(data.detail || 'Invalid or unrecognized requirement link.');
   }
   return data;
 };
 
-export const startInterviewSession = async (token: string): Promise<PublicInterviewSessionResponse> => {
-  const res = await fetch(`${API_BASE}/api/public/interview/start`, {
+export const submitRequirementResponse = async (payload: {
+  token: string;
+  availability: 'AVAILABLE' | 'NOT_AVAILABLE';
+  location?: string;
+  college?: string;
+}): Promise<PublicRequirementSubmitResponse> => {
+  const res = await fetch(`${API_BASE}/api/public/requirement/respond`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ token }),
+    body: JSON.stringify(payload),
   });
   const data = await res.json();
   if (!res.ok) {
-    throw new Error(data.detail || 'Failed to start interview session.');
+    throw new Error(data.detail || 'Failed to submit response.');
   }
   return data;
 };
 
-export const getInterviewSession = async (token: string): Promise<PublicInterviewSessionResponse> => {
-  const res = await fetch(`${API_BASE}/api/public/interview/session?token=${encodeURIComponent(token)}`);
-  const data = await res.json();
+// ==========================================
+// DISPLAY GALLERY: PUBLIC SLIDESHOW API
+// ==========================================
+
+export type GallerySection = 'hero' | 'mou' | 'about';
+
+export interface PublicGalleryImage {
+  id: number;
+  section?: GallerySection;
+  title?: string | null;
+  alt_text: string;
+  display_order: number;
+  src: string;
+}
+
+export const resolveGalleryImageUrl = (src: string): string => {
+  if (!src) return src;
+  if (src.startsWith('http://') || src.startsWith('https://')) return src;
+  return `${API_BASE}${src}`;
+};
+
+export const getPublicGallery = async (
+  section: GallerySection = 'hero'
+): Promise<PublicGalleryImage[]> => {
+  const res = await fetch(`${API_BASE}/api/public/gallery?section=${encodeURIComponent(section)}`);
   if (!res.ok) {
-    throw new Error(data.detail || 'Failed to retrieve interview session.');
+    throw new Error('Failed to load display gallery.');
   }
-  return data;
+  const items: PublicGalleryImage[] = await res.json();
+  return items.map((item) => ({
+    ...item,
+    src: resolveGalleryImageUrl(item.src),
+  }));
 };
 
-export const submitInterviewAnswer = async (
-  token: string,
-  questionId: number,
-  answerText: string,
-  durationSeconds?: number
-): Promise<PublicSubmitAnswerResponse> => {
-  const res = await fetch(`${API_BASE}/api/public/interview/answer`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      token,
-      question_id: questionId,
-      answer_text: answerText,
-      duration_seconds: durationSeconds,
-    }),
-  });
-  const data = await res.json();
-  if (!res.ok) {
-    throw new Error(data.detail || 'Failed to submit interview answer.');
-  }
-  return data;
-};
 
-export const submitInterviewAudioAnswer = async (
-  token: string,
-  questionId: number,
-  audioBlob: Blob,
-  filename: string = 'recording.webm',
-  durationSeconds?: number
-): Promise<PublicSubmitAnswerResponse> => {
-  const formData = new FormData();
-  formData.append('token', token);
-  formData.append('question_id', questionId.toString());
-  formData.append('audio_file', audioBlob, filename);
-  if (durationSeconds !== undefined) {
-    formData.append('duration_seconds', durationSeconds.toString());
-  }
-
-  const res = await fetch(`${API_BASE}/api/public/interview/answer/audio`, {
-    method: 'POST',
-    body: formData,
-  });
-  const data = await res.json();
-  if (!res.ok) {
-    throw new Error(data.detail || 'Failed to submit audio answer.');
-  }
-  return data;
-};
 

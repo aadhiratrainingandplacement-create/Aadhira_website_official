@@ -38,6 +38,12 @@ export const AdminLayout: React.FC = () => {
         subtitle: 'Authoritative evaluation standings based on 100-point rubric scores',
       };
     }
+    if (location.pathname === '/admin/display-gallery') {
+      return {
+        title: 'Display Gallery',
+        subtitle: 'Manage photos for the home page hero slideshow and MoU Sign Ups gallery',
+      };
+    }
     return {
       title: 'Operational Dashboard',
       subtitle: 'Real-time overview of intake metrics and submission status',

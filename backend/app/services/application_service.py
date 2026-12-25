@@ -9,8 +9,8 @@ from app.models.application import Application
 from app.schemas.application import ApplicationListItem, ApplicationDetail, ApplicationListResponse
 
 
-# Max 10MB in bytes
-MAX_RESUME_SIZE = 10 * 1024 * 1024
+# Max 1MB in bytes
+MAX_RESUME_SIZE = 1 * 1024 * 1024
 
 # Allowed file extensions and MIME headers
 ALLOWED_EXTENSIONS = {".pdf", ".doc", ".docx"}
@@ -25,7 +25,7 @@ def validate_resume_file(filename: str, content: bytes) -> Tuple[str, str]:
     if len(content) > MAX_RESUME_SIZE:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Resume file size exceeds maximum limit of 10MB (file size: {len(content) / (1024*1024):.2f}MB)"
+            detail=f"Resume file size exceeds maximum limit of 1MB (file size: {len(content) / (1024*1024):.2f}MB)"
         )
 
     # Sanitize filename
@@ -78,8 +78,11 @@ def generate_reference_id(db: Session, profile_type: str) -> str:
     prefix_map = {
         "student": "STU",
         "trainer": "TRN",
+        "faculty": "FAC",
         "institution": "INS",
         "professional": "PRO",
+        "freelancer": "FLC",
+        "available_for_job": "JOB",
     }
     type_code = prefix_map.get(profile_type.lower(), "APP")
     year = "2026"
@@ -100,27 +103,15 @@ def generate_reference_id(db: Session, profile_type: str) -> str:
 def map_application_to_list_item(app: Application) -> ApplicationListItem:
     interview_status = "NOT_INVITED"
     availability_status = "PENDING"
-    work_status = "NOT_ASSIGNED"
-    latest_score = None
-
     if getattr(app, "invitations", None) and len(app.invitations) > 0:
         latest_inv = sorted(app.invitations, key=lambda x: x.created_at, reverse=True)[0]
         availability_status = latest_inv.availability_status or "PENDING"
-        interview_status = latest_inv.interview_status or "INVITED"
-
-    if getattr(app, "interviews", None) and len(app.interviews) > 0:
-        latest_int = sorted(app.interviews, key=lambda x: x.created_at, reverse=True)[0]
-        interview_status = latest_int.interview_status or interview_status
-        latest_score = latest_int.total_score
-
-    if getattr(app, "allocations", None) and len(app.allocations) > 0:
-        latest_alloc = sorted(app.allocations, key=lambda x: x.created_at, reverse=True)[0]
-        work_status = latest_alloc.work_status or "NOT_ASSIGNED"
 
     return ApplicationListItem(
         id=app.id,
         reference_id=app.reference_id,
         profile_type=app.profile_type,
+        interest_category=getattr(app, "interest_category", None),
         interested_area=app.interested_area,
         name=app.name,
         email=app.email,
@@ -131,39 +122,23 @@ def map_application_to_list_item(app: Application) -> ApplicationListItem:
         has_resume=bool(app.resume_content),
         resume_filename=app.resume_filename,
         resume_size=app.resume_size,
-        interview_status=interview_status,
         availability_status=availability_status,
-        work_status=work_status,
-        latest_score=latest_score,
         created_at=app.created_at,
         updated_at=app.updated_at,
     )
 
 
 def map_application_to_detail(app: Application) -> ApplicationDetail:
-    interview_status = "NOT_INVITED"
     availability_status = "PENDING"
-    work_status = "NOT_ASSIGNED"
-    latest_score = None
-
     if getattr(app, "invitations", None) and len(app.invitations) > 0:
         latest_inv = sorted(app.invitations, key=lambda x: x.created_at, reverse=True)[0]
         availability_status = latest_inv.availability_status or "PENDING"
-        interview_status = latest_inv.interview_status or "INVITED"
-
-    if getattr(app, "interviews", None) and len(app.interviews) > 0:
-        latest_int = sorted(app.interviews, key=lambda x: x.created_at, reverse=True)[0]
-        interview_status = latest_int.interview_status or interview_status
-        latest_score = latest_int.total_score
-
-    if getattr(app, "allocations", None) and len(app.allocations) > 0:
-        latest_alloc = sorted(app.allocations, key=lambda x: x.created_at, reverse=True)[0]
-        work_status = latest_alloc.work_status or "NOT_ASSIGNED"
 
     return ApplicationDetail(
         id=app.id,
         reference_id=app.reference_id,
         profile_type=app.profile_type,
+        interest_category=getattr(app, "interest_category", None),
         interested_area=app.interested_area,
         name=app.name,
         email=app.email,
@@ -191,10 +166,7 @@ def map_application_to_detail(app: Application) -> ApplicationDetail:
         resume_size=app.resume_size,
         status=app.status,
         admin_notes=app.admin_notes,
-        interview_status=interview_status,
         availability_status=availability_status,
-        work_status=work_status,
-        latest_score=latest_score,
         created_at=app.created_at,
         updated_at=app.updated_at,
     )
@@ -206,6 +178,8 @@ def list_applications(
     page_size: int = 20,
     profile_type: Optional[str] = None,
     status_filter: Optional[str] = None,
+    role: Optional[str] = None,
+    category: Optional[str] = None,
     search: Optional[str] = None,
 ) -> ApplicationListResponse:
     query = db.query(Application)
@@ -216,7 +190,25 @@ def list_applications(
     if status_filter:
         query = query.filter(Application.status == status_filter)
 
-    if search:
+    if role and role.strip():
+        role_term = f"%{role.strip()}%"
+        query = query.filter(
+            or_(
+                Application.current_role.ilike(role_term),
+                Application.expertise.ilike(role_term),
+            )
+        )
+
+    if category and category.strip():
+        cat_term = f"%{category.strip()}%"
+        query = query.filter(
+            or_(
+                Application.interest_category.ilike(cat_term),
+                Application.interested_area.ilike(cat_term),
+            )
+        )
+
+    if search and search.strip():
         search_term = f"%{search.strip()}%"
         query = query.filter(
             or_(
@@ -224,9 +216,10 @@ def list_applications(
                 Application.email.ilike(search_term),
                 Application.phone.ilike(search_term),
                 Application.reference_id.ilike(search_term),
+                Application.interest_category.ilike(search_term),
                 Application.interested_area.ilike(search_term),
-                Application.college.ilike(search_term),
-                Application.institution_name.ilike(search_term),
+                Application.current_role.ilike(search_term),
+                Application.expertise.ilike(search_term),
                 Application.city.ilike(search_term),
                 Application.state.ilike(search_term),
             )

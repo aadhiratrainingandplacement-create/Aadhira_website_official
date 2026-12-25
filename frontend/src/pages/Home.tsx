@@ -1,10 +1,9 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Hero } from '../sections/Hero';
+import { PartnersAndRecognitions } from '../sections/PartnersAndRecognitions';
+import { MouSignUps } from '../sections/MouSignUps';
 import { WhatWeDo } from '../sections/WhatWeDo';
-import { TrainingSolutions } from '../sections/TrainingSolutions';
-import { SoftSkillsAndCareer } from '../sections/SoftSkillsAndCareer';
-import { PlacementSolutions } from '../sections/PlacementSolutions';
 import { ExperienceAndTestimonials } from '../sections/ExperienceAndTestimonials';
 import { TrainerNetwork } from '../sections/TrainerNetwork';
 import { InstitutionalPartnership } from '../sections/InstitutionalPartnership';
@@ -26,10 +25,9 @@ export const Home: React.FC = () => {
   return (
     <div className="w-full">
       <Hero />
+      <PartnersAndRecognitions />
+      <MouSignUps />
       <WhatWeDo />
-      <TrainingSolutions />
-      <SoftSkillsAndCareer />
-      <PlacementSolutions />
       <ExperienceAndTestimonials />
       <TrainerNetwork />
       <InstitutionalPartnership />

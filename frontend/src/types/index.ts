@@ -5,21 +5,18 @@ export interface NavItem {
 }
 
 export type ApplicantType =
-  | 'Student'
   | 'Trainer'
   | 'Faculty'
   | 'Working Professional'
-  | 'Institution Representative';
+  | 'Freelancer'
+  | 'Available for Job';
 
-export type InterestedArea =
-  | 'Technical Training'
-  | 'Soft Skills'
-  | 'Placement Assistance'
-  | 'Become a Trainer'
-  | 'Institutional Partnership';
+export type InterestedArea = string;
 
 export interface ApplicationFormData {
   applicantType: ApplicantType;
+  interestCategory: string;
+  interestedSubtopics: string[];
   interestedArea: InterestedArea;
 
   // Common Contact Fields
@@ -35,21 +32,10 @@ export interface ApplicationFormData {
   pincode: string;
   country: string;
 
-  // Student specific
-  collegeName?: string;
-  department?: string;
-  yearOfStudy?: string;
-
-  // Trainer / Professional / Faculty specific
+  // Professional Profile (for all 5 profile types)
   currentRole?: string;
   experience?: string;
   expertiseDomain?: string;
-
-  // Institution specific
-  institutionName?: string;
-  contactPerson?: string;
-  trainingRequirement?: string;
-  numberOfStudents?: string;
 
   // Documents & Remarks
   resumeFile?: File | null;
@@ -60,6 +46,7 @@ export interface ApplicationFormData {
 
 export interface FormErrors {
   applicantType?: string;
+  interestCategory?: string;
   interestedArea?: string;
   name?: string;
   email?: string;
@@ -70,16 +57,9 @@ export interface FormErrors {
   state?: string;
   pincode?: string;
   country?: string;
-  collegeName?: string;
-  department?: string;
-  yearOfStudy?: string;
   currentRole?: string;
   experience?: string;
   expertiseDomain?: string;
-  institutionName?: string;
-  contactPerson?: string;
-  trainingRequirement?: string;
-  numberOfStudents?: string;
   resumeFile?: string;
   agreeToTerms?: string;
   general?: string;

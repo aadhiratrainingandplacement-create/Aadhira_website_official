@@ -1,5 +1,5 @@
 import React from 'react';
-import { FileText, Eye, ChevronLeft, ChevronRight, Download, Award, Send } from 'lucide-react';
+import { FileText, Eye, ChevronLeft, ChevronRight, Download, Send } from 'lucide-react';
 import { StatusBadge } from './StatusBadge';
 import { adminApi, type ApplicationListItem } from '../../services/adminApi';
 
@@ -48,16 +48,32 @@ export const ApplicationTable: React.FC<ApplicationTableProps> = ({
   };
 
   const formatProfileBadge = (profile: string) => {
-    const p = profile.toLowerCase();
+    const p = (profile || '').toLowerCase().replace(/[\s-]+/g, '_');
     let bg = 'bg-surface-subtle text-muted-text border-border-neutral';
-    if (p === 'student') bg = 'bg-surface-leaf text-brand-forest border-brand-leaf/30';
-    else if (p === 'trainer') bg = 'bg-sky-50 text-sky-800 border-sky-200';
-    else if (p === 'institution') bg = 'bg-amber-50 text-amber-800 border-amber-200';
-    else if (p === 'professional') bg = 'bg-purple-50 text-purple-800 border-purple-200';
+    let label = (profile || '').replace(/_/g, ' ');
+
+    if (p === 'trainer') {
+      bg = 'bg-sky-50 text-sky-800 border-sky-200';
+    } else if (p === 'faculty') {
+      bg = 'bg-indigo-50 text-indigo-800 border-indigo-200';
+    } else if (p === 'professional' || p === 'working_professional') {
+      bg = 'bg-purple-50 text-purple-800 border-purple-200';
+      label = 'Working Professional';
+    } else if (p === 'freelancer') {
+      bg = 'bg-emerald-50 text-emerald-800 border-emerald-200';
+      label = 'Freelancer';
+    } else if (p === 'available_for_job' || p === 'available for job') {
+      bg = 'bg-amber-50 text-amber-800 border-amber-200';
+      label = 'Available for Job';
+    } else if (p === 'student') {
+      bg = 'bg-surface-leaf text-brand-forest border-brand-leaf/30';
+    } else if (p === 'institution') {
+      bg = 'bg-zinc-50 text-zinc-700 border-zinc-200';
+    }
 
     return (
       <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border ${bg}`}>
-        {profile}
+        {label}
       </span>
     );
   };
@@ -98,7 +114,7 @@ export const ApplicationTable: React.FC<ApplicationTableProps> = ({
               <th className="py-3.5 px-4">Profile</th>
               <th className="py-3.5 px-4">Interest</th>
               <th className="py-3.5 px-4">App Status</th>
-              <th className="py-3.5 px-4">Lifecycle State</th>
+              <th className="py-3.5 px-4">Availability</th>
               <th className="py-3.5 px-4">Resume</th>
               <th className="py-3.5 px-4">Date</th>
               <th className="py-3.5 px-4 text-right">Action</th>
@@ -135,23 +151,21 @@ export const ApplicationTable: React.FC<ApplicationTableProps> = ({
                   <StatusBadge status={app.status} type="application" />
                 </td>
                 <td className="py-3.5 px-4 whitespace-nowrap">
-                  <div className="flex flex-col gap-1 items-start">
-                    {app.work_status && app.work_status !== 'NOT_ASSIGNED' ? (
-                      <StatusBadge status={app.work_status} type="work" />
-                    ) : app.interview_status && app.interview_status !== 'NOT_INVITED' ? (
-                      <div className="flex items-center space-x-1.5">
-                        <StatusBadge status={app.interview_status} type="interview" />
-                        {app.latest_score !== undefined && app.latest_score !== null && (
-                          <span className="inline-flex items-center text-[11px] font-bold text-brand-forest bg-surface-leaf px-1.5 py-0.5 rounded border border-brand-leaf/30">
-                            <Award className="w-3 h-3 mr-0.5" />
-                            {app.latest_score}/100
-                          </span>
-                        )}
-                      </div>
-                    ) : (
-                      <span className="text-[11px] text-muted-text/70 italic">Standard Intake</span>
-                    )}
-                  </div>
+                  {app.availability_status ? (
+                    <span
+                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider border ${
+                        app.availability_status === 'AVAILABLE'
+                          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                          : app.availability_status === 'NOT_AVAILABLE'
+                          ? 'bg-rose-50 text-rose-800 border-rose-200'
+                          : 'bg-amber-50 text-amber-800 border-amber-200'
+                      }`}
+                    >
+                      {app.availability_status.replace(/_/g, ' ')}
+                    </span>
+                  ) : (
+                    <span className="text-[11px] text-muted-text/70 italic">Not Invited</span>
+                  )}
                 </td>
                 <td className="py-3.5 px-4 whitespace-nowrap">
                   {app.has_resume ? (

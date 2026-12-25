@@ -54,21 +54,24 @@ class CandidateInvitationResponse(BaseModel):
     candidate_city: Optional[str] = None
     project_name: str
     institution: str
+    role: Optional[str] = None
+    category: Optional[str] = None
     domain: str
     work_date: str
+    to_date: Optional[str] = None
+    duration_days: Optional[int] = None
     work_time: str
     mode: str
     location: str
+    venue: Optional[str] = None
     availability_status: str
     invitation_status: str
-    interview_status: str
     invitation_sent_at: datetime
     availability_responded_at: Optional[datetime] = None
     availability_notes: Optional[str] = None
     token_expires_at: Optional[datetime] = None
     availability_yes_url: Optional[str] = None
     availability_no_url: Optional[str] = None
-    interview_url: Optional[str] = None
     email_sent_successfully: bool = True
     email_delivery_message: Optional[str] = None
 
@@ -91,11 +94,16 @@ class PublicAvailabilityVerifyResponse(BaseModel):
     candidate_name: str
     project_name: str
     institution: str
+    role: Optional[str] = None
+    category: Optional[str] = None
     domain: str
     work_date: str
+    to_date: Optional[str] = None
+    duration_days: Optional[int] = None
     work_time: str
     mode: str
     location: str
+    venue: Optional[str] = None
     requirements: Optional[str] = None
     message: str
 

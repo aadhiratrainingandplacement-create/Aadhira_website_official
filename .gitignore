@@ -53,3 +53,10 @@ frontend/.turbo/
 *.swp
 *.swo
 .DS_Store
+.neon
+.vercel
+*.db
+backend/logs/
+
+.vercel
+.env*

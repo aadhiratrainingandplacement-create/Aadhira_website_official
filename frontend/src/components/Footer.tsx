@@ -22,7 +22,7 @@ export const Footer: React.FC = () => {
                 className="h-12 w-12 rounded-full object-contain bg-white p-0.5 shadow-sm"
               />
               <div className="flex flex-col">
-                <span className="font-display font-extrabold text-lg leading-tight tracking-wide text-white">
+                <span className="font-brand font-bold text-xl leading-tight tracking-[0.12em] text-white">
                   AADHIRA
                 </span>
                 <span className="text-[10px] font-bold tracking-widest text-brand-leaf-light uppercase">
@@ -160,14 +160,11 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Copyright Strip */}
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-white/50">
+        {/* Bottom Strip */}
+        <div className="pt-8 border-t border-white/10 text-[11px] text-white/50">
           <p className="max-w-3xl leading-relaxed text-center md:text-left">
             Aadhira Training and Placement is an educational and skill development organization
             dedicated to empowering college students through technical training and placement support.
-          </p>
-          <p className="whitespace-nowrap font-medium text-white/70">
-            &copy; {new Date().getFullYear()} {CONTACT_INFO.brandName}. All rights reserved.
           </p>
         </div>
       </div>

@@ -304,6 +304,20 @@ export const AvailabilityResponse: React.FC = () => {
                   </div>
                 </div>
 
+                {verifyData.role && (
+                  <div className="flex items-start gap-2">
+                    <Briefcase className="w-3.5 h-3.5 text-brand-forest mt-0.5 flex-shrink-0" />
+                    <div>
+                      <span className="text-[10px] text-muted-text uppercase font-bold block">
+                        Role &bull; Category
+                      </span>
+                      <span className="font-semibold text-on-surface">
+                        {verifyData.role} {verifyData.category ? `(${verifyData.category})` : ''}
+                      </span>
+                    </div>
+                  </div>
+                )}
+
                 <div className="flex items-start gap-2">
                   <Briefcase className="w-3.5 h-3.5 text-brand-forest mt-0.5 flex-shrink-0" />
                   <div>
@@ -318,9 +332,13 @@ export const AvailabilityResponse: React.FC = () => {
                   <Calendar className="w-3.5 h-3.5 text-brand-forest mt-0.5 flex-shrink-0" />
                   <div>
                     <span className="text-[10px] text-muted-text uppercase font-bold block">
-                      Work Date
+                      Work Schedule
                     </span>
-                    <span className="font-semibold text-on-surface">{verifyData.work_date}</span>
+                    <span className="font-semibold text-on-surface">
+                      {verifyData.work_date}
+                      {verifyData.to_date && verifyData.to_date.trim() ? ` to ${verifyData.to_date}` : ''}
+                      {verifyData.duration_days ? ` (${verifyData.duration_days} Day${verifyData.duration_days > 1 ? 's' : ''})` : ''}
+                    </span>
                   </div>
                 </div>
 
@@ -344,14 +362,16 @@ export const AvailabilityResponse: React.FC = () => {
                   </div>
                 </div>
 
-                {verifyData.location && (
+                {(verifyData.venue || verifyData.location) && (
                   <div className="flex items-start gap-2">
                     <MapPin className="w-3.5 h-3.5 text-brand-forest mt-0.5 flex-shrink-0" />
                     <div>
                       <span className="text-[10px] text-muted-text uppercase font-bold block">
-                        Location
+                        Venue &bull; Location
                       </span>
-                      <span className="font-semibold text-on-surface">{verifyData.location}</span>
+                      <span className="font-semibold text-on-surface">
+                        {verifyData.venue ? `${verifyData.venue}, ` : ''}{verifyData.location || ''}
+                      </span>
                     </div>
                   </div>
                 )}

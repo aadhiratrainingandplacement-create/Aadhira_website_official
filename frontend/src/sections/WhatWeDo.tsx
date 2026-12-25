@@ -9,6 +9,7 @@ import {
   Wrench,
   ArrowRight,
 } from 'lucide-react';
+import { m, type Variants } from 'framer-motion';
 import { PRIMARY_SERVICES } from '../data/services';
 import { SectionHeader } from '../components/SectionHeader';
 
@@ -21,9 +22,27 @@ const iconMap: Record<string, React.ReactNode> = {
   Wrench: <Wrench className="w-6 h-6" />,
 };
 
+const sectionVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.08 } },
+};
+
+const cardVariants: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: 'easeOut' },
+  },
+};
+
 export const WhatWeDo: React.FC = () => {
   return (
-    <section
+    <m.section
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.15 }}
+      variants={sectionVariants}
       className="py-20 bg-surface-subtle border-y border-border-subtle"
       id="what-we-do"
     >
@@ -43,9 +62,11 @@ export const WhatWeDo: React.FC = () => {
         {/* 6 Core Service Cards (3-Col Grid) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {PRIMARY_SERVICES.map((service) => (
-            <div
+            <m.div
               key={service.id}
-              className="p-8 rounded-xl bg-white border border-border-neutral shadow-subtle hover:shadow-hover transition-all duration-300 flex flex-col justify-between group"
+              variants={cardVariants}
+              whileHover={{ y: -4, transition: { duration: 0.2 } }}
+              className="p-8 rounded-xl bg-white border border-border-neutral shadow-subtle hover:shadow-hover transition-shadow duration-300 flex flex-col justify-between group"
             >
               <div>
                 <div className="w-12 h-12 rounded-lg bg-surface-leaf border border-border-neutral flex items-center justify-center text-brand-forest mb-6 group-hover:bg-brand-dark group-hover:text-white transition-colors duration-200">
@@ -71,10 +92,10 @@ export const WhatWeDo: React.FC = () => {
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
-            </div>
+            </m.div>
           ))}
         </div>
       </div>
-    </section>
+    </m.section>
   );
 };

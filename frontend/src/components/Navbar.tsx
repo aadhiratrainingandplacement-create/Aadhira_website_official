@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import { AnimatePresence, m } from 'framer-motion';
 import logoImg from '../assets/logo.png';
 import { NAV_ITEMS } from '../data/siteData';
 import { scrollToSection } from '../utils/scroll';
@@ -10,6 +11,30 @@ export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const navRef = useRef<HTMLElement>(null);
+  const [hasMeasured, setHasMeasured] = useState(false);
+  const [indicatorStyle, setIndicatorStyle] = useState<{ left: number; width: number; opacity: number }>({
+    left: 0,
+    width: 0,
+    opacity: 0,
+  });
+
+  const updateIndicator = useCallback(() => {
+    if (!navRef.current) return;
+    const activeEl = navRef.current.querySelector<HTMLAnchorElement>('[data-active="true"]');
+    if (activeEl) {
+      const navRect = navRef.current.getBoundingClientRect();
+      const activeRect = activeEl.getBoundingClientRect();
+      setIndicatorStyle({
+        left: activeRect.left - navRect.left,
+        width: activeRect.width,
+        opacity: 1,
+      });
+      setHasMeasured(true);
+    } else {
+      setIndicatorStyle((prev) => ({ ...prev, opacity: 0 }));
+    }
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,6 +45,33 @@ export const Navbar: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    updateIndicator();
+
+    if (typeof document !== 'undefined' && 'fonts' in document) {
+      document.fonts.ready.then(() => {
+        updateIndicator();
+      });
+    }
+
+    let resizeObserver: ResizeObserver | null = null;
+    if (navRef.current && typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(() => {
+        updateIndicator();
+      });
+      resizeObserver.observe(navRef.current);
+    }
+
+    window.addEventListener('resize', updateIndicator);
+
+    return () => {
+      window.removeEventListener('resize', updateIndicator);
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+      }
+    };
+  }, [location.pathname, updateIndicator]);
+
+  useEffect(() => {
     setIsOpen(false);
   }, [location.pathname]);
 
@@ -27,10 +79,13 @@ export const Navbar: React.FC = () => {
     e: React.MouseEvent<HTMLAnchorElement>,
     item: { href: string; path?: string }
   ) => {
-    if (item.path && item.path !== location.pathname) {
-      // If we are on a different page, navigate to the dedicated route
+    if (item.path) {
       e.preventDefault();
-      navigate(item.path);
+      if (item.path !== location.pathname) {
+        navigate(item.path);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
       setIsOpen(false);
       return;
     }
@@ -73,7 +128,7 @@ export const Navbar: React.FC = () => {
             className="h-12 w-12 rounded-full object-contain shadow-sm border border-border-neutral"
           />
           <div className="flex flex-col">
-            <span className="font-display font-extrabold text-lg leading-tight tracking-wide text-brand-dark group-hover:text-brand-forest transition-colors">
+            <span className="font-brand font-bold text-xl leading-tight tracking-[0.12em] text-brand-dark group-hover:text-brand-forest transition-colors">
               AADHIRA
             </span>
             <span className="text-[10px] font-bold tracking-widest text-brand-leaf uppercase">
@@ -83,20 +138,22 @@ export const Navbar: React.FC = () => {
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center space-x-8 text-[14px] font-semibold text-on-surface-variant">
+        <nav ref={navRef} className="relative hidden lg:flex items-center gap-8 text-[14px] font-semibold text-on-surface-variant py-2">
           {NAV_ITEMS.map((item) => {
             const isCurrentPage =
               item.path && location.pathname === item.path && item.path !== '/';
             const isHome = item.path === '/' && location.pathname === '/';
+            const isActive = isCurrentPage || isHome;
 
             return (
               <a
                 key={item.label}
                 href={item.path || item.href}
                 onClick={(e) => handleNavClick(e, item)}
-                className={`transition-colors py-1 ${
-                  isCurrentPage || isHome
-                    ? 'text-brand-forest font-bold border-b-2 border-brand-forest'
+                data-active={isActive ? 'true' : 'false'}
+                className={`relative z-10 transition-colors py-1 ${
+                  isActive
+                    ? 'text-brand-forest font-bold'
                     : 'hover:text-brand-forest text-on-surface-variant'
                 }`}
               >
@@ -104,6 +161,17 @@ export const Navbar: React.FC = () => {
               </a>
             );
           })}
+          <span
+            aria-hidden="true"
+            className={`absolute bottom-0 h-0.5 bg-brand-forest rounded-full pointer-events-none motion-reduce:transition-none ${
+              hasMeasured ? 'transition-all duration-300 ease-out' : 'transition-none'
+            }`}
+            style={{
+              left: `${indicatorStyle.left}px`,
+              width: `${indicatorStyle.width}px`,
+              opacity: indicatorStyle.opacity,
+            }}
+          />
         </nav>
 
         {/* Action Button & Mobile Toggle */}
@@ -126,32 +194,41 @@ export const Navbar: React.FC = () => {
       </div>
 
       {/* Mobile Navigation Drawer */}
-      {isOpen && (
-        <div className="lg:hidden bg-white border-b border-border-neutral shadow-lg px-6 py-5 space-y-3">
-          <div className="flex flex-col space-y-2 text-sm font-semibold">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.label}
-                href={item.path || item.href}
-                onClick={(e) => handleNavClick(e, item)}
-                className="py-2.5 px-3 rounded-lg hover:bg-surface-leaf text-on-surface-variant hover:text-brand-forest transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
+      <AnimatePresence>
+        {isOpen && (
+          <m.div
+            key="mobile-nav-drawer"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:hidden bg-white border-b border-border-neutral shadow-lg px-6 py-5 space-y-3"
+          >
+            <div className="flex flex-col space-y-2 text-sm font-semibold">
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.path || item.href}
+                  onClick={(e) => handleNavClick(e, item)}
+                  className="py-2.5 px-3 rounded-lg hover:bg-surface-leaf text-on-surface-variant hover:text-brand-forest transition-colors"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
 
-          <div className="pt-3 border-t border-border-neutral">
-            <Link
-              to="/application"
-              onClick={() => setIsOpen(false)}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-brand-dark text-white text-sm font-semibold shadow-sm"
-            >
-              Apply Now
-            </Link>
-          </div>
-        </div>
-      )}
+            <div className="pt-3 border-t border-border-neutral">
+              <Link
+                to="/application"
+                onClick={() => setIsOpen(false)}
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-brand-dark text-white text-sm font-semibold shadow-sm"
+              >
+                Apply Now
+              </Link>
+            </div>
+          </m.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 };

@@ -21,8 +21,8 @@ if config.config_file_name is not None:
 
 target_metadata = Base.metadata
 
-# Set sqlalchemy.url from our application settings
-config.set_main_option("sqlalchemy.url", settings.database_url)
+# Set sqlalchemy.url from our application settings (prefer direct/unpooled URL for migrations)
+config.set_main_option("sqlalchemy.url", settings.sqlalchemy_migration_url.replace("%", "%%"))
 
 
 def run_migrations_offline() -> None:

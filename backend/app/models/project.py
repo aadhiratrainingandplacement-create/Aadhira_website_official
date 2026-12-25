@@ -10,13 +10,18 @@ class Project(Base):
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String(255), nullable=False, index=True)
     institution = Column(String(255), nullable=False, index=True)
+    role = Column(String(150), nullable=True)
+    category = Column(String(100), nullable=True, index=True)
     domain = Column(String(128), nullable=False, index=True)
     work_date = Column(String(100), nullable=False)
+    to_date = Column(String(100), nullable=True)
+    duration_days = Column(Integer, nullable=True)
     work_time = Column(String(100), nullable=False)
     start_time = Column(String(50), nullable=True)
     end_time = Column(String(50), nullable=True)
     mode = Column(String(50), nullable=False, default="OFFLINE")  # ONLINE / OFFLINE
     location = Column(String(255), nullable=False)
+    venue = Column(String(255), nullable=True)
     trainers_required = Column(Integer, default=1, nullable=True)
     requirements = Column(Text, nullable=True)
     admin_notes = Column(Text, nullable=True)
@@ -31,7 +36,6 @@ class Project(Base):
     )
 
     invitations = relationship("CandidateInvitation", back_populates="project", cascade="all, delete-orphan")
-    allocations = relationship("ProjectAllocation", back_populates="project", cascade="all, delete-orphan")
 
     def __repr__(self):
         return f"<Project {self.id}: {self.name} at {self.institution}>"

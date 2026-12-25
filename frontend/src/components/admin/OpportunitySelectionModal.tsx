@@ -52,18 +52,28 @@ export const OpportunitySelectionModal: React.FC<OpportunitySelectionModalProps>
   // Project Form State
   const [projectName, setProjectName] = useState<string>('');
   const [institution, setInstitution] = useState<string>('');
+  const [role, setRole] = useState<string>(
+    ('current_role' in candidate && candidate.current_role) ||
+    ('profile_type' in candidate && candidate.profile_type ? candidate.profile_type.replace(/_/g, ' ') : 'Trainer')
+  );
+  const [category, setCategory] = useState<string>(
+    ('interest_category' in candidate && candidate.interest_category) || ''
+  );
   const [domain, setDomain] = useState<string>(
     ('expertise' in candidate && candidate.expertise) ||
       ('interested_area' in candidate && candidate.interested_area) ||
       'Technical Training'
   );
   const [workDate, setWorkDate] = useState<string>('');
+  const [toDate, setToDate] = useState<string>('');
+  const [durationDays, setDurationDays] = useState<number>(1);
   const [workTime, setWorkTime] = useState<string>('09:30 AM');
   const [endTime, setEndTime] = useState<string>('04:30 PM');
   const [workMode, setWorkMode] = useState<string>('OFFLINE');
   const [location, setLocation] = useState<string>(
     ('city' in candidate && candidate.city) ? `${candidate.city}` : ''
   );
+  const [venue, setVenue] = useState<string>('');
   const [trainersRequired, setTrainersRequired] = useState<number>(1);
   const [requirements, setRequirements] = useState<string>('');
   const [adminNotes, setAdminNotes] = useState<string>('');
@@ -87,9 +97,6 @@ export const OpportunitySelectionModal: React.FC<OpportunitySelectionModalProps>
       .getProjects({ pageSize: 50 })
       .then((res) => {
         setProjects(res.items);
-        if (res.items.length > 0) {
-          // If existing project available, default to create or allow picking
-        }
       })
       .catch(() => {
         // Non-fatal
@@ -104,7 +111,7 @@ export const OpportunitySelectionModal: React.FC<OpportunitySelectionModalProps>
     if (!projectName.trim()) errors.projectName = 'Project Name is required';
     if (!institution.trim()) errors.institution = 'Institution / College name is required';
     if (!domain.trim()) errors.domain = 'Domain is required';
-    if (!workDate.trim()) errors.workDate = 'Work Date is required';
+    if (!workDate.trim()) errors.workDate = 'From Date is required';
     if (!workTime.trim()) errors.workTime = 'Start Time is required';
     if (!workMode.trim()) errors.workMode = 'Work Mode is required';
 
@@ -125,15 +132,21 @@ export const OpportunitySelectionModal: React.FC<OpportunitySelectionModalProps>
       projectPayload = {
         name: projectName.trim(),
         institution: institution.trim(),
+        role: role.trim() || undefined,
+        category: category.trim() || undefined,
         domain: domain.trim(),
         work_date: workDate.trim(),
+        to_date: toDate.trim() || undefined,
+        duration_days: durationDays || 1,
         work_time: workTime.trim(),
+        start_time: workTime.trim(),
         end_time: endTime.trim() || undefined,
         mode: workMode.trim(),
         location: location.trim() || undefined,
+        venue: venue.trim() || undefined,
         trainers_required: trainersRequired,
         requirements: requirements.trim() || undefined,
-        notes: adminNotes.trim() || undefined,
+        admin_notes: adminNotes.trim() || undefined,
       };
     }
 
@@ -167,15 +180,21 @@ export const OpportunitySelectionModal: React.FC<OpportunitySelectionModalProps>
       projectPayload = {
         name: projectName.trim(),
         institution: institution.trim(),
+        role: role.trim() || undefined,
+        category: category.trim() || undefined,
         domain: domain.trim(),
         work_date: workDate.trim(),
+        to_date: toDate.trim() || undefined,
+        duration_days: durationDays || 1,
         work_time: workTime.trim(),
+        start_time: workTime.trim(),
         end_time: endTime.trim() || undefined,
         mode: workMode.trim(),
         location: location.trim() || undefined,
+        venue: venue.trim() || undefined,
         trainers_required: trainersRequired,
         requirements: requirements.trim() || undefined,
-        notes: adminNotes.trim() || undefined,
+        admin_notes: adminNotes.trim() || undefined,
       };
     }
 
@@ -350,8 +369,8 @@ export const OpportunitySelectionModal: React.FC<OpportunitySelectionModalProps>
                     <span className="text-muted-text block text-[10px] uppercase font-bold">
                       Profile Type
                     </span>
-                    <span className="font-medium text-on-surface mt-0.5">
-                      {candidate.profile_type}
+                    <span className="font-medium text-on-surface mt-0.5 capitalize">
+                      {candidate.profile_type?.replace(/_/g, ' ')}
                     </span>
                   </div>
                 </div>
@@ -494,11 +513,41 @@ export const OpportunitySelectionModal: React.FC<OpportunitySelectionModalProps>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {/* Role */}
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-muted-text mb-1">
+                        Opportunity Role
+                      </label>
+                      <input
+                        type="text"
+                        value={role}
+                        onChange={(e) => setRole(e.target.value)}
+                        placeholder="e.g. Technical Trainer, Faculty Lead"
+                        className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-border-neutral bg-surface-subtle text-on-surface focus:outline-none focus:bg-white focus:border-brand-forest focus:ring-1 focus:ring-brand-forest"
+                      />
+                    </div>
+
+                    {/* Category */}
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-muted-text mb-1">
+                        Domain Category
+                      </label>
+                      <input
+                        type="text"
+                        value={category}
+                        onChange={(e) => setCategory(e.target.value)}
+                        placeholder="e.g. Technology, Core Engineering"
+                        className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-border-neutral bg-surface-subtle text-on-surface focus:outline-none focus:bg-white focus:border-brand-forest focus:ring-1 focus:ring-brand-forest"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Domain */}
                     <div>
                       <label className="block text-xs font-bold uppercase tracking-wider text-muted-text mb-1">
-                        Domain *
+                        Domain / Specialization *
                       </label>
                       <input
                         type="text"
@@ -511,24 +560,6 @@ export const OpportunitySelectionModal: React.FC<OpportunitySelectionModalProps>
                       />
                       {formErrors.domain && (
                         <p className="text-[11px] text-rose-600 mt-1">{formErrors.domain}</p>
-                      )}
-                    </div>
-
-                    {/* Work Date */}
-                    <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-muted-text mb-1">
-                        Work Date *
-                      </label>
-                      <input
-                        type="date"
-                        value={workDate}
-                        onChange={(e) => setWorkDate(e.target.value)}
-                        className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-surface-subtle text-on-surface focus:outline-none focus:bg-white focus:border-brand-forest focus:ring-1 focus:ring-brand-forest ${
-                          formErrors.workDate ? 'border-rose-400 bg-rose-50' : 'border-border-neutral'
-                        }`}
-                      />
-                      {formErrors.workDate && (
-                        <p className="text-[11px] text-rose-600 mt-1">{formErrors.workDate}</p>
                       )}
                     </div>
 
@@ -550,6 +581,54 @@ export const OpportunitySelectionModal: React.FC<OpportunitySelectionModalProps>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    {/* From Date */}
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-muted-text mb-1">
+                        From Date *
+                      </label>
+                      <input
+                        type="date"
+                        value={workDate}
+                        onChange={(e) => setWorkDate(e.target.value)}
+                        className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-surface-subtle text-on-surface focus:outline-none focus:bg-white focus:border-brand-forest focus:ring-1 focus:ring-brand-forest ${
+                          formErrors.workDate ? 'border-rose-400 bg-rose-50' : 'border-border-neutral'
+                        }`}
+                      />
+                      {formErrors.workDate && (
+                        <p className="text-[11px] text-rose-600 mt-1">{formErrors.workDate}</p>
+                      )}
+                    </div>
+
+                    {/* To Date */}
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-muted-text mb-1">
+                        To Date
+                      </label>
+                      <input
+                        type="date"
+                        value={toDate}
+                        onChange={(e) => setToDate(e.target.value)}
+                        className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-border-neutral bg-surface-subtle text-on-surface focus:outline-none focus:bg-white focus:border-brand-forest focus:ring-1 focus:ring-brand-forest"
+                      />
+                    </div>
+
+                    {/* Duration Days */}
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-muted-text mb-1">
+                        Duration (Days)
+                      </label>
+                      <input
+                        type="number"
+                        min="1"
+                        max="365"
+                        value={durationDays}
+                        onChange={(e) => setDurationDays(parseInt(e.target.value, 10) || 1)}
+                        className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-border-neutral bg-surface-subtle text-on-surface focus:outline-none focus:bg-white focus:border-brand-forest focus:ring-1 focus:ring-brand-forest"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Start Time */}
                     <div>
                       <label className="block text-xs font-bold uppercase tracking-wider text-muted-text mb-1">
@@ -582,17 +661,33 @@ export const OpportunitySelectionModal: React.FC<OpportunitySelectionModalProps>
                         className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-border-neutral bg-surface-subtle text-on-surface focus:outline-none focus:bg-white focus:border-brand-forest focus:ring-1 focus:ring-brand-forest"
                       />
                     </div>
+                  </div>
 
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Location */}
                     <div>
                       <label className="block text-xs font-bold uppercase tracking-wider text-muted-text mb-1">
-                        Location
+                        City / Region Location
                       </label>
                       <input
                         type="text"
                         value={location}
                         onChange={(e) => setLocation(e.target.value)}
                         placeholder="e.g. Coimbatore, Tamil Nadu"
+                        className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-border-neutral bg-surface-subtle text-on-surface focus:outline-none focus:bg-white focus:border-brand-forest focus:ring-1 focus:ring-brand-forest"
+                      />
+                    </div>
+
+                    {/* Venue */}
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-muted-text mb-1">
+                        Campus Venue / Hall
+                      </label>
+                      <input
+                        type="text"
+                        value={venue}
+                        onChange={(e) => setVenue(e.target.value)}
+                        placeholder="e.g. CSE Seminar Hall 3, Block B"
                         className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-border-neutral bg-surface-subtle text-on-surface focus:outline-none focus:bg-white focus:border-brand-forest focus:ring-1 focus:ring-brand-forest"
                       />
                     </div>
@@ -672,7 +767,7 @@ export const OpportunitySelectionModal: React.FC<OpportunitySelectionModalProps>
                   Email Subject
                 </label>
                 <div className="px-3.5 py-2 bg-white border border-border-neutral rounded-lg text-sm font-bold text-on-surface shadow-subtle">
-                  {previewData.email_subject}
+                  {previewData.subject || (previewData as any).email_subject}
                 </div>
               </div>
 
@@ -752,10 +847,10 @@ export const OpportunitySelectionModal: React.FC<OpportunitySelectionModalProps>
                 </div>
               </div>
 
-              {sentResult.email_notice && (
+              {(sentResult.email_delivery_message || (sentResult as any).email_notice) && (
                 <div className="p-3 bg-amber-50 text-amber-800 text-xs rounded-lg max-w-lg mx-auto border border-amber-200">
                   <span className="font-bold">Email Notice: </span>
-                  {sentResult.email_notice}
+                  {sentResult.email_delivery_message || (sentResult as any).email_notice}
                 </div>
               )}
             </div>

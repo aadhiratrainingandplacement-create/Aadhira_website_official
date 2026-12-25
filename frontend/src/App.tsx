@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { LazyMotion, domAnimation, MotionConfig } from 'framer-motion';
 import { ProtectedRoute } from './components/admin/ProtectedRoute';
 import { AdminLayout } from './components/admin/AdminLayout';
 
@@ -18,16 +19,15 @@ import { Trainer } from './pages/Trainer';
 import { Application } from './pages/Application';
 import { Contact } from './pages/Contact';
 import { AvailabilityResponse } from './pages/AvailabilityResponse';
-import { InterviewSession } from './pages/InterviewSession';
+import { RequirementResponse } from './pages/RequirementResponse';
 
 // Admin Pages
 import { AdminLogin } from './pages/admin/AdminLogin';
 import { AdminDashboard } from './pages/admin/AdminDashboard';
 import { AdminApplications } from './pages/admin/AdminApplications';
-import { AdminInvitations } from './pages/admin/AdminInvitations';
-import { AdminInterviews } from './pages/admin/AdminInterviews';
-import { AdminRankings } from './pages/admin/AdminRankings';
-import { AdminWorkManagement } from './pages/admin/AdminWorkManagement';
+import { AdminRecruited } from './pages/admin/AdminRecruited';
+import { AdminRequirementPosts } from './pages/admin/AdminRequirementPosts';
+import { AdminDisplayGallery } from './pages/admin/AdminDisplayGallery';
 
 // Scroll to top on route change (unless navigating to a hash anchor)
 const ScrollToTopOnNavigate: React.FC = () => {
@@ -58,9 +58,11 @@ const PublicLayout: React.FC = () => {
 
 export const App: React.FC = () => {
   return (
-    <AuthProvider>
-      <BrowserRouter>
-        <ScrollToTopOnNavigate />
+    <MotionConfig reducedMotion="user">
+      <LazyMotion features={domAnimation}>
+        <AuthProvider>
+          <BrowserRouter>
+            <ScrollToTopOnNavigate />
         <Routes>
           {/* Admin Login Route */}
           <Route path="/admin/login" element={<AdminLogin />} />
@@ -78,19 +80,18 @@ export const App: React.FC = () => {
             <Route path="dashboard" element={<AdminDashboard />} />
             <Route path="applications" element={<AdminApplications />} />
             <Route path="applications/:id" element={<AdminApplications />} />
-            <Route path="invitations" element={<AdminInvitations />} />
-            <Route path="interviews" element={<AdminInterviews />} />
-            <Route path="rankings" element={<AdminRankings />} />
-            <Route path="work-management" element={<AdminWorkManagement />} />
-            <Route path="allocations" element={<AdminWorkManagement />} />
+            <Route path="recruitment" element={<Navigate to="/admin/requirement-posts" replace />} />
+            <Route path="recruited" element={<AdminRecruited />} />
+            <Route path="requirement-posts" element={<AdminRequirementPosts />} />
+            <Route path="display-gallery" element={<AdminDisplayGallery />} />
+            <Route path="invitations" element={<Navigate to="/admin/recruited" replace />} />
           </Route>
 
-          {/* Public Candidate Availability & Interview Routes */}
+          {/* Public Candidate Availability RSVP Routes */}
           <Route element={<PublicLayout />}>
+            <Route path="/requirement/respond" element={<RequirementResponse />} />
             <Route path="/availability/respond" element={<AvailabilityResponse />} />
             <Route path="/availability" element={<AvailabilityResponse />} />
-            <Route path="/interview/:token" element={<InterviewSession />} />
-            <Route path="/interview" element={<InterviewSession />} />
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/training" element={<Training />} />
@@ -103,6 +104,8 @@ export const App: React.FC = () => {
         </Routes>
       </BrowserRouter>
     </AuthProvider>
+      </LazyMotion>
+    </MotionConfig>
   );
 };
 

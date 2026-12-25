@@ -149,11 +149,10 @@ export const ApplicationDetailsModal: React.FC<ApplicationDetailsModalProps> = (
                   {detail?.reference_id || 'Application Review'}
                 </span>
                 {detail && <StatusBadge status={detail.status} type="application" />}
-                {detail?.interview_status && detail.interview_status !== 'NOT_INVITED' && (
-                  <StatusBadge status={detail.interview_status} type="interview" />
-                )}
-                {detail?.work_status && detail.work_status !== 'NOT_ASSIGNED' && (
-                  <StatusBadge status={detail.work_status} type="work" />
+                {detail?.availability_status && (
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-surface-leaf text-brand-forest border border-brand-leaf/40">
+                    {detail.availability_status.replace(/_/g, ' ')}
+                  </span>
                 )}
               </div>
               <p className="text-xs text-muted-text mt-0.5">
@@ -203,7 +202,7 @@ export const ApplicationDetailsModal: React.FC<ApplicationDetailsModalProps> = (
                     <Layers className="w-3.5 h-3.5 mr-1.5 text-brand-forest" /> Profile Type
                   </span>
                   <p className="text-lg font-display font-extrabold text-on-surface capitalize">
-                    {detail.profile_type}
+                    {detail.profile_type?.replace(/_/g, ' ')}
                   </p>
                 </div>
 
@@ -211,7 +210,12 @@ export const ApplicationDetailsModal: React.FC<ApplicationDetailsModalProps> = (
                   <span className="text-xs font-bold uppercase text-muted-text tracking-wider flex items-center mb-1">
                     <Calendar className="w-3.5 h-3.5 mr-1.5 text-brand-forest" /> Area of Interest
                   </span>
-                  <p className="text-lg font-display font-extrabold text-brand-forest">
+                  {detail.interest_category && (
+                    <span className="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-brand-forest/10 text-brand-forest border border-brand-forest/20 mb-2">
+                      {detail.interest_category}
+                    </span>
+                  )}
+                  <p className="text-sm font-semibold text-on-surface leading-relaxed">
                     {detail.interested_area}
                   </p>
                 </div>
@@ -222,27 +226,21 @@ export const ApplicationDetailsModal: React.FC<ApplicationDetailsModalProps> = (
                 <span className="text-[11px] font-bold uppercase tracking-wider text-muted-text block mb-2.5">
                   Separated Lifecycle State Tracking
                 </span>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
                   <div className="p-2.5 bg-surface-subtle rounded-lg border border-border-neutral">
-                    <span className="text-[10px] text-muted-text block uppercase font-bold">Application</span>
+                    <span className="text-[10px] text-muted-text block uppercase font-bold">Application Status</span>
                     <span className="text-xs font-bold text-on-surface mt-1 block">{detail.status}</span>
                   </div>
                   <div className="p-2.5 bg-surface-subtle rounded-lg border border-border-neutral">
-                    <span className="text-[10px] text-muted-text block uppercase font-bold">Interview</span>
-                    <span className="text-xs font-bold text-on-surface mt-1 block">
-                      {detail.interview_status || 'NOT_INVITED'}
+                    <span className="text-[10px] text-muted-text block uppercase font-bold">Profile Type</span>
+                    <span className="text-xs font-bold text-on-surface mt-1 block capitalize">
+                      {detail.profile_type?.replace(/_/g, ' ')}
                     </span>
                   </div>
                   <div className="p-2.5 bg-surface-subtle rounded-lg border border-border-neutral">
-                    <span className="text-[10px] text-muted-text block uppercase font-bold">Availability</span>
+                    <span className="text-[10px] text-muted-text block uppercase font-bold">Availability Status</span>
                     <span className="text-xs font-bold text-on-surface mt-1 block">
-                      {detail.availability_status || 'PENDING'}
-                    </span>
-                  </div>
-                  <div className="p-2.5 bg-surface-subtle rounded-lg border border-border-neutral">
-                    <span className="text-[10px] text-muted-text block uppercase font-bold">Work Status</span>
-                    <span className="text-xs font-bold text-on-surface mt-1 block">
-                      {detail.work_status || 'NOT_ASSIGNED'}
+                      {detail.availability_status || 'NOT_INVITED'}
                     </span>
                   </div>
                 </div>

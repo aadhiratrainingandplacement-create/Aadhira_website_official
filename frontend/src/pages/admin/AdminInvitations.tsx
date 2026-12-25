@@ -241,7 +241,7 @@ export const AdminInvitations: React.FC = () => {
                       {inv.work_time}
                     </td>
                     <td className="py-3.5 px-4 text-xs text-muted-text whitespace-nowrap">
-                      {formatDateTime(inv.sent_at || inv.created_at)}
+                      {formatDateTime(inv.invitation_sent_at)}
                     </td>
                     <td className="py-3.5 px-4 whitespace-nowrap">
                       <StatusBadge status={inv.invitation_status} />
