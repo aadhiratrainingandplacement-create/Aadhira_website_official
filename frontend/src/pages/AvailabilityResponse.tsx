@@ -102,11 +102,11 @@ export const AvailabilityResponse: React.FC = () => {
             className="h-12 w-12 rounded-full object-contain bg-white p-0.5 shadow-sm border border-brand-teal/20"
           />
           <div className="text-left">
-            <span className="font-display font-extrabold text-xl leading-tight tracking-wide text-brand-dark group-hover:text-brand-forest transition-colors block">
+            <span className="font-brand font-bold text-xl leading-tight tracking-[0.12em] text-brand-dark group-hover:text-brand-forest transition-colors block">
               AADHIRA
             </span>
-            <span className="text-[11px] font-bold tracking-widest text-brand-forest uppercase block">
-              Placements &amp; Training
+            <span className="text-[10px] font-bold tracking-widest text-brand-leaf uppercase block">
+              TRAINING &amp; PLACEMENT
             </span>
           </div>
         </Link>

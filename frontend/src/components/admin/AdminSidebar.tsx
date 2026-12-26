@@ -50,11 +50,11 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ onCloseMobile }) => 
               className="h-11 w-11 rounded-full object-contain bg-white p-0.5 shadow-sm border border-white/20"
             />
             <div className="flex flex-col">
-              <span className="font-display font-extrabold text-base leading-tight tracking-wide text-white group-hover:text-brand-leaf-light transition-colors">
+              <span className="font-brand font-bold text-lg leading-tight tracking-[0.12em] text-white group-hover:text-brand-leaf-light transition-colors">
                 AADHIRA
               </span>
               <span className="text-[10px] font-bold tracking-widest text-brand-leaf-light uppercase">
-                FOUNDATIONS
+                TRAINING &amp; PLACEMENT
               </span>
             </div>
           </Link>
