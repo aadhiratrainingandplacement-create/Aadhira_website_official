@@ -82,16 +82,46 @@ export const submitContactInquiry = async (data: {
   phone: string;
   organization?: string;
   inquiryType: string;
+  subCategories?: string[];
   message: string;
-}): Promise<{ success: boolean; message: string }> => {
-  await new Promise((resolve) => setTimeout(resolve, 800));
-
-  if (!data.name || !data.email || !data.message) {
+}): Promise<{ success: boolean; message: string; id?: number }> => {
+  if (!data.name?.trim() || !data.email?.trim() || !data.phone?.trim() || !data.message?.trim()) {
     throw new Error('Please provide all mandatory contact fields.');
+  }
+
+  const response = await fetch(`${API_BASE}/api/inquiries`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: data.name.trim(),
+      email: data.email.trim(),
+      phone: data.phone.trim(),
+      inquiry_type: data.inquiryType,
+      sub_categories: data.subCategories ?? [],
+      message: data.message.trim(),
+    }),
+  });
+
+  let payload: { id?: number; detail?: unknown } = {};
+  try {
+    payload = await response.json();
+  } catch {
+    payload = {};
+  }
+
+  if (!response.ok) {
+    const errorMsg =
+      typeof payload.detail === 'string'
+        ? payload.detail
+        : Array.isArray(payload.detail)
+        ? payload.detail.map((e: { msg?: string }) => e.msg).filter(Boolean).join(', ')
+        : 'Failed to submit inquiry. Please try again.';
+    throw new Error(errorMsg);
   }
 
   return {
     success: true,
+    id: payload.id,
     message: 'Thank you for reaching out. A representative will contact you shortly.',
   };
 };

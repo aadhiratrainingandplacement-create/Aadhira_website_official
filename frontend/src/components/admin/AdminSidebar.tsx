@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { LayoutDashboard, FileText, UserCheck, Megaphone, ExternalLink, LogOut, ShieldCheck, Images } from 'lucide-react';
+import { LayoutDashboard, FileText, UserCheck, Megaphone, MessageSquare, ExternalLink, LogOut, ShieldCheck, Images } from 'lucide-react';
 import logoImg from '../../assets/logo.png';
 import { useAuth } from '../../context/AuthContext';
 
@@ -21,6 +21,11 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ onCloseMobile }) => 
       to: '/admin/applications',
       label: 'Applications',
       icon: FileText,
+    },
+    {
+      to: '/admin/inquiries',
+      label: 'Inquiries',
+      icon: MessageSquare,
     },
     {
       to: '/admin/recruited',

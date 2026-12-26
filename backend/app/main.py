@@ -54,6 +54,7 @@ from app.routers import (
     invitations_router,
     requirement_posts_router,
     gallery_router,
+    inquiries_router,
 )
 from app.routers.gallery import (
     ensure_gallery_section_column,
@@ -122,6 +123,7 @@ app.include_router(projects_router)
 app.include_router(invitations_router)
 app.include_router(requirement_posts_router)
 app.include_router(gallery_router)
+app.include_router(inquiries_router)
 
 
 

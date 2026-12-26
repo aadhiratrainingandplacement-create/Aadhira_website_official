@@ -5,6 +5,7 @@ from app.models.invitation import CandidateInvitation
 from app.models.requirement_post import RequirementPost
 from app.models.requirement_response import RequirementResponse
 from app.models.gallery_image import DisplayGalleryImage
+from app.models.contact_inquiry import ContactInquiry
 
 __all__ = [
     "Admin",
@@ -14,4 +15,5 @@ __all__ = [
     "RequirementPost",
     "RequirementResponse",
     "DisplayGalleryImage",
+    "ContactInquiry",
 ]

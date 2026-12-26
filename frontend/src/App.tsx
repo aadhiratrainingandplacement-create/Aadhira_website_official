@@ -28,6 +28,7 @@ import { AdminApplications } from './pages/admin/AdminApplications';
 import { AdminRecruited } from './pages/admin/AdminRecruited';
 import { AdminRequirementPosts } from './pages/admin/AdminRequirementPosts';
 import { AdminDisplayGallery } from './pages/admin/AdminDisplayGallery';
+import { AdminInquiries } from './pages/admin/AdminInquiries';
 
 // Scroll to top on route change (unless navigating to a hash anchor)
 const ScrollToTopOnNavigate: React.FC = () => {
@@ -80,6 +81,7 @@ export const App: React.FC = () => {
             <Route path="dashboard" element={<AdminDashboard />} />
             <Route path="applications" element={<AdminApplications />} />
             <Route path="applications/:id" element={<AdminApplications />} />
+            <Route path="inquiries" element={<AdminInquiries />} />
             <Route path="recruitment" element={<Navigate to="/admin/requirement-posts" replace />} />
             <Route path="recruited" element={<AdminRecruited />} />
             <Route path="requirement-posts" element={<AdminRequirementPosts />} />

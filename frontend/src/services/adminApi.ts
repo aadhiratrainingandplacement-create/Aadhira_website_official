@@ -859,6 +859,85 @@ export const deleteGalleryImage = async (id: number): Promise<void> => {
   }
 };
 
+// ==========================================
+// CONTACT INQUIRIES
+// ==========================================
+
+export type InquiryStatus = 'New' | 'Contacted' | 'Resolved';
+
+export interface ContactInquiryItem {
+  id: number;
+  name: string;
+  email: string;
+  phone: string;
+  inquiry_type: string;
+  sub_categories: string[];
+  message: string;
+  status: InquiryStatus;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ContactInquiryListResponse {
+  items: ContactInquiryItem[];
+  total: number;
+  new_count: number;
+}
+
+export const getInquiries = async (params: {
+  inquiryType?: string;
+  subCategory?: string;
+  status?: string;
+  search?: string;
+} = {}): Promise<ContactInquiryListResponse> => {
+  const query = new URLSearchParams();
+  if (params.inquiryType && params.inquiryType !== 'all') {
+    query.set('inquiry_type', params.inquiryType);
+  }
+  if (params.subCategory && params.subCategory !== 'all') {
+    query.set('sub_category', params.subCategory);
+  }
+  if (params.status && params.status !== 'all') {
+    query.set('status', params.status);
+  }
+  if (params.search && params.search.trim()) {
+    query.set('search', params.search.trim());
+  }
+
+  const suffix = query.toString() ? `?${query.toString()}` : '';
+  const res = await authFetch(`/api/admin/inquiries${suffix}`);
+  if (!res.ok) {
+    const errorMsg = await parseError(res, 'Failed to load inquiries.');
+    throw new Error(errorMsg);
+  }
+  return res.json();
+};
+
+export const updateInquiryStatus = async (
+  id: number,
+  status: InquiryStatus
+): Promise<ContactInquiryItem> => {
+  const res = await authFetch(`/api/admin/inquiries/${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ status }),
+  });
+  if (!res.ok) {
+    const errorMsg = await parseError(res, 'Failed to update inquiry status.');
+    throw new Error(errorMsg);
+  }
+  return res.json();
+};
+
+export const deleteInquiry = async (id: number): Promise<void> => {
+  const res = await authFetch(`/api/admin/inquiries/${id}`, {
+    method: 'DELETE',
+  });
+  if (!res.ok) {
+    const errorMsg = await parseError(res, 'Failed to delete inquiry.');
+    throw new Error(errorMsg);
+  }
+};
+
 
 
 
